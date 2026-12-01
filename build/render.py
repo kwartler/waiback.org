@@ -265,7 +265,7 @@ def page(title, desc, body, base="", canonical="/", extra_head=""):
 {body}
 </main>
 <footer class="site"><div class="wrap">
-  <span>Waiback &middot; a project by <a href="https://tedkwartler.com/">Ted Kwartler</a></span>
+  <span>Waiback &middot; a project by <a href="{base}about.html">Ted Kwartler</a></span>
   <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built {BUILT}</span>
 </div></footer>
 </body>
@@ -408,7 +408,7 @@ def render():
   <h1>A wayback machine for language models.</h1>
   <p>Waiback asks every model the same fixed set of questions and preserves its answers, dated. Each model gets a snapshot page showing when it was released and when we captured how it answers, so you can see how machine knowledge shifts as models are added and updated.</p>
   {stats_html}
-  <p class="meta">Capturing since {esc(since or '?')}, updated {BUILT} &middot; a project by <a href="https://tedkwartler.com/">Ted Kwartler</a></p>
+  <p class="meta">Capturing since {esc(since or '?')}, updated {BUILT} &middot; a project by <a href="about.html">Ted Kwartler</a></p>
   <details class="conditions"><summary>Capture conditions</summary>
     <p>Every answer is captured under fixed conditions, the same for every model: <b>temperature {temp:g}</b>, one shared system prompt, a completion cap of <b>{(f"{int(cur_max_tokens):,} max tokens" if cur_max_tokens else "a set token budget")}</b>{(f", and <b>reasoning effort {esc(cur_reasoning)}</b>" if cur_reasoning else "")}. Each answer also records the exact settings used, so earlier snapshots captured under different limits stay self-describing.</p>
     <blockquote class="sysprompt">{esc(system_prompt)}</blockquote>
