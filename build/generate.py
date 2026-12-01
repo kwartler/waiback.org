@@ -48,6 +48,19 @@ _spf = os.path.join(ROOT, "data/system_prompt.txt")
 SYSTEM_PROMPT = open(_spf).read().strip() if os.path.exists(_spf) else ""
 PROMPT_SHA = hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest()[:8] if SYSTEM_PROMPT else "none"
 
+# Canonical publisher slugs. OpenRouter splits some labs across multiple author
+# slugs: "~author" prefixes its "-latest" redirect endpoints, and a few labs have
+# legacy or sub-brand slugs. Models are still captured by their exact id; only the
+# publisher grouping uses the canonical slug.
+PUBLISHER_ALIAS = {
+    "meta-llama": "meta",
+    "bytedance-seed": "bytedance",
+}
+
+def canonical_provider(prov):
+    prov = prov.removeprefix("~")
+    return PUBLISHER_ALIAS.get(prov, prov)
+
 KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
 if not KEY:
     sys.exit("ERROR: OPENROUTER_API_KEY is not set. Add it as a GitHub Actions secret.")
@@ -89,6 +102,9 @@ def refresh_models(allow):
     mpath = os.path.join(ROOT, "data/models.json")
     try:
         prior = {m["id"]: m for m in json.load(open(mpath))}
+        for old in prior.values():
+            if old.get("provider"):
+                old["provider"] = canonical_provider(old["provider"])
     except Exception:
         prior = {}
     models = []      # live, capturable
@@ -109,7 +125,7 @@ def refresh_models(allow):
         pr = m.get("pricing", {})
         models.append({
             "id": mid, "slug": mid.replace("/", "_"),
-            "name": m.get("name", mid), "provider": mid.split("/")[0],
+            "name": m.get("name", mid), "provider": canonical_provider(mid.split("/")[0]),
             "release_date": dts(m.get("created")),
             "knowledge_cutoff": m.get("knowledge_cutoff") or "",
             "context_length": m.get("context_length"),
