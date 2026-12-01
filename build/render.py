@@ -357,10 +357,11 @@ def render():
     pubs = defaultdict(list)
     for m in models_sorted:
         pubs[m["provider"]].append(m)
+    PUBLISHER_NAME = {"meta": "Meta", "bytedance": "ByteDance"}
     pub_name = {}
     for prov, ms in pubs.items():
         labels = [mm["name"].split(":")[0].strip() for mm in ms if ":" in mm["name"]]
-        pub_name[prov] = Counter(labels).most_common(1)[0][0] if labels else prov.replace("-", " ").title()
+        pub_name[prov] = PUBLISHER_NAME.get(prov) or (Counter(labels).most_common(1)[0][0] if labels else prov.replace("-", " ").title())
 
     def snap_card(m, prefix):
         n_ans = sum(1 for q in questions if answered(rmap.get((m["id"], q["id"]))))
