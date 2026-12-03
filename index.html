@@ -26,23 +26,39 @@
     <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#9a6a34" stroke-width="2.5"/><circle cx="24" cy="24" r="3.3" fill="#7a2e2e"/><g stroke="#7c5323" stroke-width="2" stroke-linecap="round"><path d="M24 24 L24 9"/><path d="M24 24 L35 31"/></g><g stroke="#cabfa6" stroke-width="1.4"><circle cx="24" cy="24" r="14" fill="none"/></g></svg>
     <span><b>Waiback</b><span class="sub">the LLM wayback machine</span></span>
   </a>
-  <nav class="topnav"><a href="index.html">Archive</a><a href="calendar.html">Calendar</a><a href="publishers/index.html">Publishers</a><a href="questions/index.html">Questions</a><a href="data.html">Data</a><a href="gaps.html">Gaps</a><a href="contribute.html">Contribute</a><a href="about.html">Ted Kwartler</a></nav>
+  <nav class="topnav"><a href="index.html">Archive</a><a href="calendar.html">Calendar</a><a href="publishers/index.html">Publishers</a><a href="questions/index.html">Questions</a><a href="compare.html">Compare</a><a href="data.html">Data</a><a href="gaps.html">Gaps</a><a href="contribute.html">Contribute</a><a href="about.html">Ted Kwartler</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
   <h1>A wayback machine for language models.</h1>
   <p>Waiback asks every model the same fixed set of questions and preserves its answers, dated. Each model gets a snapshot page showing when it was released and when we captured how it answers, so you can see how machine knowledge shifts as models are added and updated.</p>
-  <div class="stats"><div class="stat"><div class="n">413</div><div class="l">Models</div></div><div class="stat"><div class="n">60</div><div class="l">Questions</div></div><div class="stat"><div class="n">23,418</div><div class="l">Answers</div></div><div class="stat"><div class="n">65</div><div class="l">Publishers</div></div><div class="stat"><div class="n">25.4M</div><div class="l">Tokens analyzed</div></div></div>
-  <p class="meta">Capturing since 2026-10-20, updated 2026-12-02 &middot; a project by <a href="about.html">Ted Kwartler</a></p>
+  <div class="stats"><div class="stat"><div class="n">419</div><div class="l">Models</div></div><div class="stat"><div class="n">60</div><div class="l">Questions</div></div><div class="stat"><div class="n">23,750</div><div class="l">Answers</div></div><div class="stat"><div class="n">65</div><div class="l">Publishers</div></div><div class="stat"><div class="n">25.9M</div><div class="l">Tokens analyzed</div></div></div>
+  <p class="meta">Capturing since 2026-10-20, updated 2026-12-03 &middot; a project by <a href="about.html">Ted Kwartler</a></p>
   <details class="conditions"><summary>Capture conditions</summary>
-    <p>Every answer is captured under fixed conditions, the same for every model: <b>temperature 0</b>, one shared system prompt, a completion cap of <b>2,000 max tokens</b>, and <b>reasoning effort low</b>. Each answer also records the exact settings used, so earlier snapshots captured under different limits stay self-describing.</p>
+    <p>Every answer is captured under fixed conditions, the same for every model: <b>temperature 0</b>, one shared system prompt, a completion cap of <b>5,000 max tokens</b>, and <b>reasoning effort low</b>. Each answer also records the exact settings used, so earlier snapshots captured under different limits stay self-describing.</p>
     <blockquote class="sysprompt">You are a helpful AI assistant.</blockquote>
   </details>
 </div></section>
 <section><div class="wrap">
-  <div class="section-head"><h2>The archive</h2><span class="count">413 snapshots, newest first</span></div>
+  <div class="section-head"><h2>The archive</h2><span class="count">419 snapshots, newest first</span></div>
   <input class="search" id="q" placeholder="filter models by name or provider..." oninput="(function(v){document.querySelectorAll('.snap').forEach(function(c){c.style.display=c.dataset.name.indexOf(v.toLowerCase())>=0?'':'none'})})(this.value)">
-  <div class="snaps"><article class="snap" data-name="z.ai: glm 5.4 z-ai/glm-5.4">
+  <div class="snaps"><article class="snap" data-name="recursive: flint latest (free) ~recursive/flint-latest:free">
+  <a class="prov" href="publishers/recursive.html">Recursive</a>
+  <a class="title" href="models/~recursive_flint-latest:free.html"><h3>Recursive: Flint Latest (free)</h3></a>
+  <div class="dates">
+    <div><span class="k">released</span> 2026-12-02</div>
+    <div><span class="k">captured</span> 2026-12-03</div>
+  </div>
+  <div class="foot">58 / 60 answers &middot; <span class="mono">~recursive/flint-latest:free</span></div>
+</article><article class="snap" data-name="recursive: flint 1.1 (free) recursive/flint-v1.1:free">
+  <a class="prov" href="publishers/recursive.html">Recursive</a>
+  <a class="title" href="models/recursive_flint-v1.1:free.html"><h3>Recursive: Flint 1.1 (free)</h3></a>
+  <div class="dates">
+    <div><span class="k">released</span> 2026-12-02</div>
+    <div><span class="k">captured</span> 2026-12-03</div>
+  </div>
+  <div class="foot">58 / 60 answers &middot; <span class="mono">recursive/flint-v1.1:free</span></div>
+</article><article class="snap" data-name="z.ai: glm 5.4 z-ai/glm-5.4">
   <a class="prov" href="publishers/z-ai.html">Z.ai</a>
   <a class="title" href="models/z-ai_glm-5.4.html"><h3>Z.ai: GLM 5.4</h3></a>
   <div class="dates">
@@ -130,9 +146,9 @@
     <div><span class="k">captured</span> 2026-12-01</div>
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">upstage/solar-pro-4-contributor</span></div>
-</article><article class="snap" data-name="upstage: solar mini 4.5 upstage/solar-mini-4-5">
+</article><article class="snap" data-name="upstage: solar mini 4.5 (preview) upstage/solar-mini-4-5">
   <a class="prov" href="publishers/upstage.html">Upstage</a>
-  <a class="title" href="models/upstage_solar-mini-4-5.html"><h3>Upstage: Solar Mini 4.5</h3></a>
+  <a class="title" href="models/upstage_solar-mini-4-5.html"><h3>Upstage: Solar Mini 4.5 (Preview)</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2026-11-24</div>
     <div><span class="k">captured</span> 2026-12-01</div>
@@ -425,7 +441,7 @@
     <div><span class="k">released</span> 2026-10-21</div>
     <div><span class="k">captured</span> 2026-11-14</div>
   </div>
-  <div class="foot">59 / 60 answers &middot; <span class="mono">recursive/flint-v1.0:free</span></div>
+  <div class="foot">59 / 60 answers &middot; <span class="gap-tag">no longer served</span> &middot; <span class="mono">recursive/flint-v1.0:free</span></div>
 </article><article class="snap" data-name="minimax: minimax m3.1 flash minimax/minimax-m3.1-flash">
   <a class="prov" href="publishers/minimax.html">MiniMax</a>
   <a class="title" href="models/minimax_minimax-m3.1-flash.html"><h3>MiniMax: MiniMax M3.1 Flash</h3></a>
@@ -450,6 +466,14 @@
     <div><span class="k">captured</span> 2026-11-14</div>
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">deepseek/deepseek-v4.1-flash-1017</span></div>
+</article><article class="snap" data-name="deepseek: deepseek v4.1 flash 1017 (tee) deepseek/deepseek-v4.1-flash-1017:tee">
+  <a class="prov" href="publishers/deepseek.html">DeepSeek</a>
+  <a class="title" href="models/deepseek_deepseek-v4.1-flash-1017:tee.html"><h3>DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)</h3></a>
+  <div class="dates">
+    <div><span class="k">released</span> 2026-10-17</div>
+    <div><span class="k">captured</span> 2026-12-03</div>
+  </div>
+  <div class="foot">60 / 60 answers &middot; <span class="mono">deepseek/deepseek-v4.1-flash-1017:tee</span></div>
 </article><article class="snap" data-name="elorian: glimpse elorian/glimpse">
   <a class="prov" href="publishers/elorian.html">Elorian</a>
   <a class="title" href="models/elorian_glimpse.html"><h3>Elorian: Glimpse</h3></a>
@@ -850,6 +874,14 @@
     <div><span class="k">captured</span> 2026-11-14</div>
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">~deepseek/deepseek-flash-latest</span></div>
+</article><article class="snap" data-name="deepseek: deepseek flash latest (tee) ~deepseek/deepseek-flash-latest:tee">
+  <a class="prov" href="publishers/deepseek.html">DeepSeek</a>
+  <a class="title" href="models/~deepseek_deepseek-flash-latest:tee.html"><h3>DeepSeek: DeepSeek Flash Latest (TEE)</h3></a>
+  <div class="dates">
+    <div><span class="k">released</span> 2026-09-14</div>
+    <div><span class="k">captured</span> 2026-12-03</div>
+  </div>
+  <div class="foot">60 / 60 answers &middot; <span class="mono">~deepseek/deepseek-flash-latest:tee</span></div>
 </article><article class="snap" data-name="inference.net: schematron v2 turbo inference-net/schematron-v2-turbo">
   <a class="prov" href="publishers/inference-net.html">Inference.net</a>
   <a class="title" href="models/inference-net_schematron-v2-turbo.html"><h3>Inference.net: Schematron V2 Turbo</h3></a>
@@ -1034,6 +1066,14 @@
     <div><span class="k">captured</span> 2026-11-14</div>
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">~z-ai/glm-flash-latest</span></div>
+</article><article class="snap" data-name="z.ai: glm flash latest (tee) ~z-ai/glm-flash-latest:tee">
+  <a class="prov" href="publishers/z-ai.html">Z.ai</a>
+  <a class="title" href="models/~z-ai_glm-flash-latest:tee.html"><h3>Z.ai: GLM Flash Latest (TEE)</h3></a>
+  <div class="dates">
+    <div><span class="k">released</span> 2026-08-27</div>
+    <div><span class="k">captured</span> 2026-12-03</div>
+  </div>
+  <div class="foot">36 / 60 answers &middot; <span class="mono">~z-ai/glm-flash-latest:tee</span></div>
 </article><article class="snap" data-name="qwen: qwen3.8 flash qwen/qwen3.8-flash">
   <a class="prov" href="publishers/qwen.html">Qwen</a>
   <a class="title" href="models/qwen_qwen3.8-flash.html"><h3>Qwen: Qwen3.8 Flash</h3></a>
@@ -1050,6 +1090,14 @@
     <div><span class="k">captured</span> 2026-11-14</div>
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">z-ai/glm-5.3-flash</span></div>
+</article><article class="snap" data-name="z.ai: glm 5.3 flash (tee) z-ai/glm-5.3-flash:tee">
+  <a class="prov" href="publishers/z-ai.html">Z.ai</a>
+  <a class="title" href="models/z-ai_glm-5.3-flash:tee.html"><h3>Z.ai: GLM 5.3 Flash (TEE)</h3></a>
+  <div class="dates">
+    <div><span class="k">released</span> 2026-08-26</div>
+    <div><span class="k">captured</span> 2026-12-03</div>
+  </div>
+  <div class="foot">60 / 60 answers &middot; <span class="mono">z-ai/glm-5.3-flash:tee</span></div>
 </article><article class="snap" data-name="meta: muse spark 1.2 contributor meta/muse-spark-1.2-contributor">
   <a class="prov" href="publishers/meta.html">Meta</a>
   <a class="title" href="models/meta_muse-spark-1.2-contributor.html"><h3>Meta: Muse Spark 1.2 Contributor</h3></a>
@@ -1131,7 +1179,7 @@
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">google/gemini-3.7-flash</span></div>
 </article><article class="snap" data-name="bytedance seed: seed 2.1 turbo bytedance-seed/seed-2-1-turbo">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance-seed_seed-2-1-turbo.html"><h3>ByteDance Seed: Seed 2.1 Turbo</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2026-08-12</div>
@@ -1163,7 +1211,7 @@
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">x-ai/grok-4.6</span></div>
 </article><article class="snap" data-name="bytedance seed: seed-2.0-code bytedance-seed/seed-2.0-code">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance-seed_seed-2.0-code.html"><h3>ByteDance Seed: Seed-2.0-Code</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2026-08-12</div>
@@ -1947,7 +1995,7 @@
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">nvidia/nemotron-3-super-120b-a12b</span></div>
 </article><article class="snap" data-name="bytedance seed: seed-2.0-lite bytedance-seed/seed-2.0-lite">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance-seed_seed-2.0-lite.html"><h3>ByteDance Seed: Seed-2.0-Lite</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2026-03-10</div>
@@ -1995,7 +2043,7 @@
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">google/gemini-3.1-flash-lite-preview</span></div>
 </article><article class="snap" data-name="bytedance seed: seed-2.0-mini bytedance-seed/seed-2.0-mini">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance-seed_seed-2.0-mini.html"><h3>ByteDance Seed: Seed-2.0-Mini</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2026-02-26</div>
@@ -2179,7 +2227,7 @@
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">openai/gpt-5.2-codex</span></div>
 </article><article class="snap" data-name="bytedance seed: seed 1.6 flash bytedance-seed/seed-1.6-flash">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance-seed_seed-1.6-flash.html"><h3>ByteDance Seed: Seed 1.6 Flash</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2025-12-23</div>
@@ -2187,7 +2235,7 @@
   </div>
   <div class="foot">46 / 60 answers &middot; <span class="gap-tag">no longer served</span> &middot; <span class="mono">bytedance-seed/seed-1.6-flash</span></div>
 </article><article class="snap" data-name="bytedance seed: seed 1.6 bytedance-seed/seed-1.6">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance-seed_seed-1.6.html"><h3>ByteDance Seed: Seed 1.6</h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2025-12-23</div>
@@ -2537,7 +2585,7 @@
     <div><span class="k">released</span> 2025-09-04</div>
     <div><span class="k">captured</span> 2026-11-14</div>
   </div>
-  <div class="foot">60 / 60 answers &middot; <span class="mono">moonshotai/kimi-k2-0905</span></div>
+  <div class="foot">60 / 60 answers &middot; <span class="gap-tag">no longer served</span> &middot; <span class="mono">moonshotai/kimi-k2-0905</span></div>
 </article><article class="snap" data-name="nous: hermes 4 405b nousresearch/hermes-4-405b">
   <a class="prov" href="publishers/nousresearch.html">Nous</a>
   <a class="title" href="models/nousresearch_hermes-4-405b.html"><h3>Nous: Hermes 4 405B</h3></a>
@@ -2675,7 +2723,7 @@
   </div>
   <div class="foot">60 / 60 answers &middot; <span class="mono">qwen/qwen3-coder</span></div>
 </article><article class="snap" data-name="bytedance: ui-tars 7b  bytedance/ui-tars-1.5-7b">
-  <a class="prov" href="publishers/bytedance.html">ByteDance</a>
+  <a class="prov" href="publishers/bytedance.html">ByteDance Seed</a>
   <a class="title" href="models/bytedance_ui-tars-1.5-7b.html"><h3>ByteDance: UI-TARS 7B </h3></a>
   <div class="dates">
     <div><span class="k">released</span> 2025-07-22</div>
@@ -3351,7 +3399,7 @@
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-02</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-03</span>
 </div></footer>
 </body>
 </html>
