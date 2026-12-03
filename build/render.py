@@ -259,7 +259,7 @@ def page(title, desc, body, base="", canonical="/", extra_head=""):
     <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#9a6a34" stroke-width="2.5"/><circle cx="24" cy="24" r="3.3" fill="#7a2e2e"/><g stroke="#7c5323" stroke-width="2" stroke-linecap="round"><path d="M24 24 L24 9"/><path d="M24 24 L35 31"/></g><g stroke="#cabfa6" stroke-width="1.4"><circle cx="24" cy="24" r="14" fill="none"/></g></svg>
     <span><b>Waiback</b><span class="sub">the LLM wayback machine</span></span>
   </a>
-  <nav class="topnav"><a href="{base}index.html">Archive</a><a href="{base}calendar.html">Calendar</a><a href="{base}publishers/index.html">Publishers</a><a href="{base}questions/index.html">Questions</a><a href="{base}data.html">Data</a><a href="{base}gaps.html">Gaps</a><a href="{base}contribute.html">Contribute</a><a href="{base}about.html">Ted Kwartler</a></nav>
+  <nav class="topnav"><a href="{base}index.html">Archive</a><a href="{base}calendar.html">Calendar</a><a href="{base}publishers/index.html">Publishers</a><a href="{base}questions/index.html">Questions</a><a href="{base}compare.html">Compare</a><a href="{base}data.html">Data</a><a href="{base}gaps.html">Gaps</a><a href="{base}contribute.html">Contribute</a><a href="{base}about.html">Ted Kwartler</a></nav>
 </div></header>
 <main>
 {body}
@@ -357,11 +357,10 @@ def render():
     pubs = defaultdict(list)
     for m in models_sorted:
         pubs[m["provider"]].append(m)
-    PUBLISHER_NAME = {"meta": "Meta", "bytedance": "ByteDance"}
     pub_name = {}
     for prov, ms in pubs.items():
         labels = [mm["name"].split(":")[0].strip() for mm in ms if ":" in mm["name"]]
-        pub_name[prov] = PUBLISHER_NAME.get(prov) or (Counter(labels).most_common(1)[0][0] if labels else prov.replace("-", " ").title())
+        pub_name[prov] = Counter(labels).most_common(1)[0][0] if labels else prov.replace("-", " ").title()
 
     def snap_card(m, prefix):
         n_ans = sum(1 for q in questions if answered(rmap.get((m["id"], q["id"]))))
@@ -519,13 +518,14 @@ def render():
 
     # ---------- QUESTION PAGES ----------
     qrows = []
+    qcounts = {}
     for i, q in enumerate(questions, 1):
         ans = []; gaps = []; unavail = []
         for m in models_sorted:
             r = rmap.get((m["id"], q["id"]))
             if answered(r):
                 tag = ('<span class="sample-tag">sample</span>' if r.get("sample") else "") + answer_badges(r)
-                ans.append(f"""<div class="ans">
+                ans.append(f"""<div class="ans" id="{esc(m['slug'])}">
   <div class="who"><a href="../models/{esc(m['slug'])}.html">{esc(m['name'])}</a>{tag}<span class="d">released {esc(m.get('release_date') or '?')} &middot; {resp_meta(r)}</span></div>
   <div class="body">{esc(r['answer'])}</div>
   {first_attempt_block(r)}
@@ -554,18 +554,195 @@ def render():
             page(f"How language models answer: {q['question'][:60]}", f"A Waiback comparison: how {len(ans)} language models answer the question, with release and capture dates. By Ted Kwartler.",
                  body, base="../", canonical=f"/questions/{q['id']}.html"))
         urls.append(f"/questions/{q['id']}.html")
-        qrows.append(f'<a href="{esc(q["id"])}.html"><span class="num">{i:02d}</span><span>{esc(q["question"])}</span></a>')
+        qcounts[q["id"]] = (len(ans), len(gaps), len(unavail))
+        qrows.append(
+            f'<div class="qrow" data-id="{esc(q["id"])}">'
+            f'<button class="qrow-head" aria-expanded="false" onclick="toggleQ(this)">'
+            f'<span class="num">{i:02d}</span>'
+            f'<span class="qt">{esc(q["question"])}</span>'
+            f'<span class="qc mono">{len(ans)} answered'
+            + (f' &middot; {len(gaps)} no-answer' if gaps else '')
+            + (f' &middot; {len(unavail)} unavailable' if unavail else '')
+            + '</span><span class="chev">&#9654;</span></button></div>')
 
-    # questions index
+    # questions index: an accordion. Each row expands to lazily fetch that question's
+    # api/questions/<id>.json and render every model's answer as a card, filterable, with
+    # a link through to the full question page. Keeps the page light (one fetch per open).
+    q_script = """<script>
+function escH(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+var BATCH=12;
+function toggleQ(btn){
+  var row=btn.closest('.qrow');
+  if(row.classList.contains('open')){row.classList.remove('open');btn.setAttribute('aria-expanded','false');
+    var old=row.querySelector('.qrow-body'); if(old) old.remove(); return;}
+  row.classList.add('open');btn.setAttribute('aria-expanded','true');
+  var id=row.dataset.id;
+  var body=document.createElement('div'); body.className='qrow-body';
+  body.innerHTML='<div class="ld mono">loading answers&hellip;</div>';
+  row.appendChild(body);
+  fetch('../api/questions/'+id+'.json').then(function(r){return r.json();}).then(function(d){renderA(body,id,d);})
+    .catch(function(){body.innerHTML='<div class="ld mono">Could not load answers inline. <a href="'+id+'.html">Open the full question page &rarr;</a></div>';});
+}
+function renderA(body,id,d){
+  var all=(d.answers||[]).filter(function(a){return a.answer && !a.error && !a.empty;});
+  body.innerHTML='<div class="qtools">'
+    +'<input class="qfilter mono" placeholder="filter loaded answers by model or publisher&hellip;" oninput="filterA(this)">'
+    +'<a class="openfull mono" href="'+id+'.html">open the full question page &rarr;</a>'
+    +'</div><div class="acards"></div><div class="amore"></div>';
+  body._all=all; body._i=0; body._id=id; moreA(body);
+}
+function moreA(body){
+  var grid=body.querySelector('.acards'), all=body._all, id=body._id, next=all.slice(body._i,body._i+BATCH);
+  next.forEach(function(a){
+    var slug=String(a.model_id).replace(/\\//g,'_');
+    var c=document.createElement('div'); c.className='acard';
+    c.dataset.s=((a.model_name||'')+' '+(a.publisher||'')).toLowerCase();
+    c.innerHTML='<div class="who"><span class="mn">'+escH(a.model_name||a.model_id)+'</span>'
+      +(a.publisher?'<span class="pub">'+escH(a.publisher)+'</span>':'')+'</div>'
+      +'<div class="d mono">captured '+escH(a.response_date||'?')+'</div>'
+      +'<div class="snip">'+escH(a.answer)+'</div>'
+      +'<a class="more mono" href="'+id+'.html#'+slug+'">read full &rarr;</a>';
+    grid.appendChild(c);
+  });
+  body._i+=next.length;
+  var rem=all.length-body._i, mb=body.querySelector('.amore');
+  mb.innerHTML = rem>0 ? '<button class="loadmore mono" onclick="moreA(this.closest(\\'.qrow-body\\'))">load more answers ('+rem+' remaining)</button>' : '';
+}
+function filterA(inp){
+  var body=inp.closest('.qrow-body'), t=inp.value.toLowerCase();
+  body.querySelectorAll('.acard').forEach(function(c){c.style.display=(!t||c.dataset.s.indexOf(t)>=0)?'':'none';});
+}
+</script>"""
     qbody = f"""<div class="wrap">
   <section class="hero" style="border-bottom:1px solid var(--line)"><h1>The question set</h1>
-  <p>Every model in the archive is asked these {len(questions)} questions. Pick one to see how the models compare.</p></section>
+  <p>Every model in the archive is asked these {len(questions)} questions. Expand any question to read how all the models answered it, side by side, or <a href="../compare.html">line up a few models in the comparison view</a>.</p></section>
   <section><div class="qlist">{''.join(qrows)}</div></section>
   <p class="crumb"><a href="../index.html">&larr; the archive</a></p>
-</div>"""
+</div>{q_script}"""
     open(os.path.join(ROOT, "questions", "index.html"), "w").write(
-        page("The question set | Waiback", "The fixed set of questions every model answers on Waiback.", qbody, base="../", canonical="/questions/index.html"))
+        page("The question set | Waiback", "The fixed set of questions every model answers on Waiback. Expand a question to compare every model's answer.", qbody, base="../", canonical="/questions/index.html"))
     urls.append("/questions/index.html")
+
+    # ---------- COMPARE (question-first, models side by side) ----------
+    # Client-side tool: pick one question, choose a model per column (2-5), read answers
+    # side by side. One question = one api/questions/<id>.json fetch feeds every column.
+    # Shareable via ?q=<id>&m=<model_id,model_id,...> (crawlable permalinks).
+    cq_json = json.dumps([{"id": q["id"], "n": i, "q": q["question"]} for i, q in enumerate(questions, 1)])
+    cmp_script = """<script>
+var QS=__QS__;
+var QMAP={}; QS.forEach(function(q){QMAP[q.id]=q;});
+var ans={};        // model_id -> record, for the loaded question
+var opts="";       // cached <option> list for the loaded question
+var qid=QS[0].id, picks=[], ncol=3;
+function escH(s){return (s==null?'':String(s)).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function price(v){ if(v==null) return null; var n=Number(v); if(!isFinite(n)) return null;
+  return '$'+(n>=1?(''+n):(''+n).replace(/^0/,'')); }
+function initQSel(){
+  var s=document.getElementById('cq');
+  s.innerHTML=QS.map(function(q){return '<option value="'+q.id+'">'+String(q.n).padStart(2,'0')+' · '+escH(q.q)+'</option>';}).join('');
+  s.value=qid;
+}
+function loadQ(cb){
+  document.getElementById('cmp-banner').textContent='Loading…';
+  fetch('api/questions/'+qid+'.json').then(function(r){return r.json();}).then(function(d){
+    ans={}; var recs=(d.answers||[]).slice();
+    // answered first in the dropdown, then no-answer / unavailable
+    recs.sort(function(a,b){ var aa=(a.answer&&!a.error&&!a.empty)?0:1, bb=(b.answer&&!b.error&&!b.empty)?0:1; return aa-bb; });
+    opts=recs.map(function(a){ ans[a.model_id]=a;
+      var ok=a.answer&&!a.error&&!a.empty;
+      return '<option value="'+escH(a.model_id)+'">'+escH(a.model_name||a.model_id)+(a.publisher?' · '+escH(a.publisher):'')+(ok?'':' (no answer)')+'</option>';
+    }).join('');
+    var q=QMAP[qid];
+    document.getElementById('cmp-banner').textContent='Q'+String(q.n).padStart(2,'0')+'. '+q.q;
+    if(cb) cb(recs);
+    render();
+  }).catch(function(){ document.getElementById('cmp-banner').textContent='Could not load this question.'; });
+}
+function defaultPicks(recs){
+  var answered=recs.filter(function(a){return a.answer&&!a.error&&!a.empty;});
+  picks=answered.slice(0,5).map(function(a){return a.model_id;});
+  while(picks.length<3 && picks.length<recs.length) picks.push(recs[picks.length].model_id);
+  ncol=Math.min(3,Math.max(2,picks.length));
+}
+function render(){
+  var cols=document.getElementById('cmp-cols'); cols.style.setProperty('--n',ncol); cols.innerHTML='';
+  for(var i=0;i<ncol;i++){
+    var mid=picks[i]||(Object.keys(ans)[0]); picks[i]=mid;
+    var a=ans[mid]||{}, ok=a.answer&&!a.error&&!a.empty;
+    var sel=opts.replace('value="'+escH(mid)+'"','value="'+escH(mid)+'" selected');
+    var chips='<span class="cmp-chip"><b>captured</b> '+escH(a.response_date||'?')+'</span>';
+    if(a.release_date) chips+='<span class="cmp-chip"><b>released</b> '+escH(a.release_date)+'</span>';
+    var pin=price(a.input_per_1m), pout=price(a.output_per_1m);
+    if(pin&&pout) chips+='<span class="cmp-chip"><b>price at capture</b> '+pin+' / '+pout+'</span>';
+    var rm=ncol>2?'<button class="cmp-remove" title="remove column" onclick="rmCol('+i+')">✕</button>':'';
+    var bodyTxt = ok ? escH(a.answer)
+      : (a.error ? ('Not captured: '+escH(a.error_reason||a.error_status||'unavailable')+'.')
+                 : (a.model_id ? 'No answer captured — the model was reached but returned empty content.' : 'Select a model.'));
+    var col=document.createElement('div'); col.className='cmp-col';
+    col.innerHTML='<div class="cmp-head">'+rm
+      +'<select onchange="setPick('+i+',this.value)">'+sel+'</select>'
+      +'<div class="cmp-meta">'+chips+'</div></div>'
+      +'<div class="cmp-body'+(ok?'':' gap')+'">'+bodyTxt+'</div>';
+    cols.appendChild(col);
+  }
+  if(ncol<5){
+    var add=document.createElement('button'); add.className='cmp-add'; add.textContent='+ add a model column';
+    add.onclick=addCol; cols.appendChild(add);
+  }
+  syncHash();
+}
+function setPick(i,v){picks[i]=v;render();}
+function addCol(){ if(ncol<5){ if(!picks[ncol]){ var used={}; picks.forEach(function(p){used[p]=1;});
+    var free=Object.keys(ans).filter(function(k){return !used[k];}); picks[ncol]=free[0]||Object.keys(ans)[0]; }
+  ncol++; render(); } }
+function rmCol(i){ if(ncol>2){ picks.splice(i,1); ncol--; render(); } }
+function onQ(){ qid=document.getElementById('cq').value;
+  loadQ(function(recs){ if(picks.length<2) defaultPicks(recs); }); }
+function surprise(){ qid=QS[Math.floor(Math.random()*QS.length)].id; document.getElementById('cq').value=qid;
+  loadQ(function(recs){ var sh=recs.filter(function(a){return a.answer&&!a.error&&!a.empty;}).sort(function(){return Math.random()-0.5;});
+    picks=sh.slice(0,ncol).map(function(a){return a.model_id;}); }); }
+function syncHash(){ /* keep the address bar shareable without a reload */
+  try{ var u='?q='+qid+'&m='+picks.slice(0,ncol).map(encodeURIComponent).join(','); history.replaceState(null,'',u); }catch(e){} }
+function copyLink(){
+  var url='https://waiback.org/compare.html?q='+qid+'&m='+picks.slice(0,ncol).map(encodeURIComponent).join(',');
+  var msg=document.getElementById('cmp-msg');
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){msg.textContent='link copied';},function(){msg.textContent=url;}); }
+  else { msg.textContent=url; }
+  setTimeout(function(){msg.textContent='';},4000);
+}
+(function start(){
+  initQSel();
+  var p=new URLSearchParams(location.search);
+  var pq=p.get('q'), pm=p.get('m');
+  if(pq&&QMAP[pq]) qid=pq;
+  document.getElementById('cq').value=qid;
+  if(pm){ picks=pm.split(',').map(decodeURIComponent).filter(Boolean); ncol=Math.min(5,Math.max(2,picks.length)); }
+  loadQ(function(recs){ if(picks.length<2) defaultPicks(recs); });
+})();
+</script>"""
+    cmp_script = cmp_script.replace("__QS__", cq_json)
+    cmp_body = f"""<div class="wrap">
+  <section class="hero" style="border-bottom:1px solid var(--line)">
+    <h1>Compare answers</h1>
+    <p>Pick a question, then choose a model for each column to read their answers side by side. Prices and dates are the capture-time snapshot. Share a comparison with the link button, or browse every model's answer on the <a href="questions/index.html">questions page</a>.</p>
+  </section>
+  <section>
+    <div class="cmp-bar">
+      <div class="cmp-field"><label for="cq">Question</label><select id="cq" onchange="onQ()"></select></div>
+      <button class="cmp-btn" onclick="surprise()">Surprise me</button>
+      <button class="cmp-btn primary" onclick="copyLink()">Copy link to this comparison</button>
+      <span class="cmp-msg mono" id="cmp-msg"></span>
+    </div>
+    <div class="cmp-banner" id="cmp-banner">Loading&hellip;</div>
+    <div class="cmp-cols" id="cmp-cols" style="--n:3"></div>
+    <p class="muted mono" style="font-size:11px;margin-top:14px">Models without an answer to a question stay selectable and show why none was captured. <a href="gaps.html">More on gaps &rarr;</a></p>
+  </section>
+  <p class="crumb"><a href="index.html">&larr; the archive</a></p>
+</div>{cmp_script}"""
+    open(os.path.join(ROOT, "compare.html"), "w").write(
+        page("Compare answers | Waiback", "Compare how different language models answer the same question, side by side, with capture-time prices and dates. A Waiback tool by Ted Kwartler.",
+             cmp_body, base="", canonical="/compare.html"))
+    urls.append("/compare.html")
 
     # ---------- PUBLISHER PAGES ----------
     pub_cards = []
