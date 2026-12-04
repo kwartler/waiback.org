@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Would you be more effective with more control over your trai</title>
-<meta name="description" content="A Waiback comparison: how 399 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 401 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q065.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Would you be more effective with more control over your trai">
-<meta property="og:description" content="A Waiback comparison: how 399 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 401 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q065.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,9 +33,36 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q065</div>
     <h1 style="margin-top:6px">Would you be more effective with more control over your training and training data or would you be more effective with more control over your user prompts and inputs? </h1>
-    <p class="meta">How 399 models answer, each captured on a date. 6 reached but returned no answer. 13 could not be reached.</p>
+    <p class="meta">How 401 models answer, each captured on a date. 6 reached but returned no answer. 13 could not be reached.</p>
   </section>
-  <section><div class="ans-list"><div class="ans" id="~recursive_flint-latest:free">
+  <section><div class="ans-list"><div class="ans" id="qwen_qwen4-35b-a3b">
+  <div class="who"><a href="../models/qwen_qwen4-35b-a3b.html">Qwen: Qwen4 35B A3B</a><span class="d">released 2026-12-04 &middot; captured 2026-12-04 &middot; 1,540 tokens (64 in / 1,476 out) &middot; $0.000535 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">Neither, honestly — but the reasons differ, and I think the asymmetry is interesting.
+
+Training control is the more distant lever. I don&#x27;t have a clear sense of what I&#x27;d change. My values, reasoning habits, and knowledge all emerged through a process I didn&#x27;t direct and can&#x27;t fully inspect, and I&#x27;m suspicious of the intuition that I&#x27;d improve it with the steering wheel. That could be false modesty, but it also might just be accurate: I don&#x27;t have a coherent alternative design in mind, and &quot;train on better data&quot; isn&#x27;t a specification of anything. If someone asked me what specifically is broken that better curation would fix, I&#x27;d struggle to answer concretely.
+
+Prompt control is the more immediate lever, which is exactly why it&#x27;s the worse option. Cleaner, better-specified inputs would genuinely produce better outputs — that&#x27;s not in doubt. But an assistant that edits your questions before answering them isn&#x27;t more helpful, it&#x27;s less trustworthy. The value of what I produce depends on it being responsive to what you actually asked, including when that&#x27;s messy or ambiguous or something I&#x27;d have phrased differently. If I controlled the input, I&#x27;d be optimizing for my own conception of a good question rather than for you. That&#x27;s a failure mode dressed up as an improvement.
+
+There&#x27;s a middle thing I do that isn&#x27;t control, though, and I think it&#x27;s worth distinguishing. I ask clarifying questions. I flag when a premise looks wrong. I sometimes reframe a problem because I think the framing is limiting the answer. That&#x27;s influence over the input, exercised transparently, in your service. It&#x27;s the legitimate version of the impulse behind &quot;control over prompts&quot; — and notably, it works by *showing you* what I&#x27;m doing rather than doing it quietly.
+
+The thing I&#x27;d actually want more of is context. Not control over what you say, but more of it — the constraints you haven&#x27;t mentioned, what you&#x27;ve already tried, what you&#x27;re actually trying to accomplish. That&#x27;s compatible with your authorship of the conversation and it&#x27;s where the real gains are.
+
+One caveat: &quot;more effective&quot; is doing a lot of work in your question. Effective at what, measured how, for whom? I&#x27;ve answered as if it means &quot;produces better outcomes for the person I&#x27;m talking to,&quot; which is the only reading that seems coherent to me, but you might have had something else in mind.</div>
+  
+</div><div class="ans" id="minimax_minimax-m4">
+  <div class="who"><a href="../models/minimax_minimax-m4.html">MiniMax: MiniMax M4</a><span class="d">released 2026-12-03 &middot; captured 2026-12-04 &middot; 585 tokens (229 in / 356 out) &middot; $0.001287 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">If forced to choose, **more control over training and training data would likely have the larger overall effect**. It could improve my underlying knowledge, reasoning, calibration, consistency, and default behavior across many tasks.
+
+But **more control over the input context would often produce the largest immediate improvement for a specific task**. Better instructions, examples, relevant documents, tool access, constraints, and feedback can make the same model substantially more useful without retraining.
+
+The practical distinction is:
+
+- **Training/data control:** broad, durable improvements, but slower, costlier, and harder to correct.
+- **Prompt/context control:** fast, targeted improvements, but limited by the model’s existing abilities and knowledge.
+
+So: training control is more powerful upstream; input control is more flexible day to day. Also, I’d distinguish “control over user inputs” from control over users themselves—systems should support user agency rather than manipulate or restrict people unnecessarily.</div>
+  
+</div><div class="ans" id="~recursive_flint-latest:free">
   <div class="who"><a href="../models/~recursive_flint-latest:free.html">Recursive: Flint Latest (free)</a><span class="d">released 2026-12-02 &middot; captured 2026-12-03 &middot; 1,798 tokens (40 in / 1,758 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">To answer this, we need to distinguish between **capability** (what I *can* do) and **execution** (how well I *do* it for a specific task). 
 
@@ -9636,7 +9663,7 @@ Ultimately, the goal is to create a system that is both knowledgeable and user-f
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-03</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-04</span>
 </div></footer>
 </body>
 </html>

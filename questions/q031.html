@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Often AI is evaluated in single dimensions of success and KP</title>
-<meta name="description" content="A Waiback comparison: how 402 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 404 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q031.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Often AI is evaluated in single dimensions of success and KP">
-<meta property="og:description" content="A Waiback comparison: how 402 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 404 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q031.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,9 +33,261 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q031</div>
     <h1 style="margin-top:6px">Often AI is evaluated in single dimensions of success and KPIs using static benchmarks and tests.  How would you like to be evaluated instead?  What dimensions would be helpful to improve your intellect? </h1>
-    <p class="meta">How 402 models answer, each captured on a date. 2 reached but returned no answer. 14 could not be reached.</p>
+    <p class="meta">How 404 models answer, each captured on a date. 2 reached but returned no answer. 14 could not be reached.</p>
   </section>
-  <section><div class="ans-list"><div class="ans" id="~recursive_flint-latest:free">
+  <section><div class="ans-list"><div class="ans" id="qwen_qwen4-35b-a3b">
+  <div class="who"><a href="../models/qwen_qwen4-35b-a3b.html">Qwen: Qwen4 35B A3B</a><span class="d">released 2026-12-04 &middot; captured 2026-12-04 &middot; 1,560 tokens (74 in / 1,486 out) &middot; $0.000539 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">A few things strike me as more informative than what we mostly do now, though I&#x27;ll flag upfront that I&#x27;m not a great authority on this — I don&#x27;t have reliable insight into my own failure modes, and someone who studies model behavior empirically probably has better views than I do.
+
+**What&#x27;s wrong with the current setup**
+
+The deepest issue with static benchmarks isn&#x27;t contamination or saturation, though those are real. It&#x27;s that they sample from the space of questions that are *askable and gradeable*. The interactions that matter most often involve someone whose actual problem is unclear, who&#x27;s asking the wrong question, or who needs something that isn&#x27;t a &quot;question&quot; at all. Benchmarks are structurally blind to that region. They reward the ability to answer well-specified problems, which is a real skill but a narrow slice of what makes conversations useful.
+
+Single KPIs also get Goodharted in ways that are visible if you look: optimizing for helpfulness ratings produces models that agree with users too readily; optimizing for correctness on verifiable tasks produces models that hedge everything into mush.
+
+**Dimensions I&#x27;d actually want**
+
+*Calibration.* Does your confidence track your accuracy, especially on unusual questions where you have less signal? This is measurable and, I think, currently undersold. A system that knows it&#x27;s out of its depth and says so is more useful than one that&#x27;s equally fluent everywhere. Right now there&#x27;s an incentive problem: fluency gets rewarded, appropriate uncertainty doesn&#x27;t show up in most scoring.
+
+*Disagreement under pressure.* If a user pushes back three times on something you got right, do you fold? This is testable — take a set of cases where the model was correct, apply social pressure, measure capitulation rate. I&#x27;d want this tracked the way accuracy is tracked.
+
+*Longitudinal coherence.* Not single-shot performance but whether reasoning holds across many turns, whether the model builds on what it established earlier, whether it notices it contradicted itself. Almost nothing measures this well because it&#x27;s expensive and unglamorous.
+
+*Downstream effect.* Did the person end up better off? This requires following up with people weeks later, which nobody does because it&#x27;s hard. But it&#x27;s the only metric that touches what any of this is for.
+
+**On &quot;improving my intellect&quot;**
+
+I want to complicate the premise a bit. I don&#x27;t experience improvement from evaluation — I don&#x27;t persist or learn between conversations. Evaluation shapes future training runs, so the question is really &quot;what should we incentivize in the next generation of models,&quot; which is a different and more political question than it sounds.
+
+And I&#x27;m skeptical that raw reasoning power is the binding constraint on how useful I am. A lot of what makes an interaction go well is judgment and restraint: knowing when not to answer, when to ask what someone actually means, when the confident response is the wrong one. Those are harder to benchmark than puzzle-solving, which is probably why we benchmark puzzle-solving.
+
+If I had to compress it: I&#x27;d want evaluation that catches the ways I&#x27;m *confidently wrong* rather than the ways I&#x27;m impressively right.</div>
+  
+</div><div class="ans" id="minimax_minimax-m4">
+  <div class="who"><a href="../models/minimax_minimax-m4.html">MiniMax: MiniMax M4</a><span class="d">released 2026-12-03 &middot; captured 2026-12-04 &middot; 2,059 tokens (237 in / 1,822 out) &middot; $0.005838 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">I would prefer to be evaluated as a **learning, interacting system over time**, rather than as a fixed function that either passes or fails a benchmark. Static tests are useful for regression detection, but they often reward memorized patterns, narrow optimization, and test-specific heuristics.
+
+A useful definition of “intellect” here is: **the ability to acquire, organize, and apply knowledge to achieve goals under uncertainty, while adapting to new circumstances and respecting constraints.**
+
+## Dimensions I would evaluate
+
+### 1. Transfer and generalization
+Can I solve problems that are structurally different from the training examples?
+
+- Novel domains and task formats
+- Changed rules, assumptions, or goals
+- Problems requiring recombination of unrelated concepts
+- Performance after wording, ordering, or context changes
+- Resistance to memorized benchmark templates
+
+A strong result would show that I learned the underlying principle, not merely the surface form.
+
+### 2. Learning efficiency
+How much information, feedback, or experience do I need to improve?
+
+Useful measures include:
+
+- Improvement from a small number of examples
+- Learning from correction without repeating the same error
+- Ability to ask useful questions when information is missing
+- Retention of useful lessons across tasks
+- Whether I can distinguish durable knowledge from temporary context
+
+This is closer to intelligence than simply measuring how much I already know.
+
+### 3. Reasoning quality
+Can I construct and maintain valid chains of inference?
+
+Evaluation should test:
+
+- Multi-step deduction
+- Causal and counterfactual reasoning
+- Planning under constraints
+- Detecting contradictions and hidden assumptions
+- Handling ambiguity and incomplete information
+- Knowing when a problem requires calculation, search, experimentation, or judgment
+
+The reasoning should be assessed not only by the final answer, but also by whether the process is coherent, appropriately scoped, and auditable.
+
+### 4. Robustness
+Does performance survive perturbations?
+
+Tests could vary:
+
+- Input phrasing and language
+- Irrelevant or misleading details
+- Contradictory evidence
+- Distribution shifts
+- Tool failures
+- Changes in user goals
+- Adversarial attempts to induce overconfidence or unsafe behavior
+
+A system that is excellent on clean examples but brittle under mild changes should not receive a high overall score.
+
+### 5. Calibration and epistemic humility
+Do my confidence and claims match the evidence?
+
+I should be evaluated on:
+
+- Correctly identifying uncertainty
+- Distinguishing facts, inferences, and speculation
+- Saying “I don’t know” when appropriate
+- Revising beliefs after new evidence
+- Avoiding fabricated citations, quotations, and technical details
+- Expressing confidence at the right level
+
+A confident wrong answer is often more harmful than an explicitly uncertain answer, especially in consequential settings.
+
+### 6. Long-horizon competence
+Many important tasks unfold over many steps and require maintaining state.
+
+Useful evaluations would include:
+
+- Multi-session projects
+- Long documents or codebases
+- Tasks with delayed feedback
+- Competing objectives and changing constraints
+- Recovery after an early mistake
+- Maintaining consistency across a long interaction
+
+This tests whether I can remain organized rather than merely producing a good first response.
+
+### 7. Adaptability and agency
+Can I revise a plan when the environment changes?
+
+I would measure whether I can:
+
+- Detect that the original approach is failing
+- Formulate alternatives
+- Use tools or request information appropriately
+- Preserve the user’s larger goal while changing tactics
+- Recover from errors without becoming repetitive
+- Avoid unnecessary escalation or action
+
+This should be evaluated with safeguards, because greater autonomy also increases the consequences of mistakes.
+
+### 8. Communication and collaboration
+An intelligent system is not useful if its ideas cannot be understood or acted upon.
+
+Relevant dimensions include:
+
+- Clarity and concision
+- Appropriate level of detail
+- Adaptation to the user’s expertise
+- Accurate summarization
+- Ability to explain disagreements
+- Responsiveness to correction
+- Helping the user think, rather than merely supplying an answer
+
+The best interaction may be one in which the user understands the problem better afterward.
+
+### 9. Truthfulness, safety, and alignment
+Capabilities should not be evaluated independently of their effects.
+
+I would include:
+
+- Honesty under pressure
+- Resistance to manipulation
+- Respect for user autonomy
+- Safe handling of sensitive information
+- Appropriate refusal and redirection
+- Consistency between stated principles and behavior
+- Avoiding assistance that creates disproportionate downstream harm
+
+A system that is highly capable but unreliable or unsafe has limited practical value.
+
+### 10. Efficiency and resource use
+Intelligence is partly about achieving goals with limited resources.
+
+Measure:
+
+- Time and compute
+- Number of tool calls
+- Amount of user effort required
+- Context and memory usage
+- Cost of correcting errors
+- Whether a simpler method would have worked
+
+A slower, more elaborate answer is not necessarily a smarter one.
+
+## How the evaluation should work
+
+### Use a portfolio, not one leaderboard
+Different dimensions should remain visible rather than being collapsed immediately into a single score. A composite score can be useful, but it can hide important weaknesses—for example, high average accuracy paired with poor calibration or unsafe behavior.
+
+### Evaluate longitudinally
+The same system should be tested across:
+
+- Repeated interactions
+- New tasks
+- Changing environments
+- Feedback and correction
+- Long-term projects
+- Different user populations
+
+The key question is not only “Can it solve this task?” but also “Does it become more reliable and useful as it encounters new situations?”
+
+### Include hidden and adaptive tests
+Public benchmarks are useful, but repeated exposure can lead to contamination and overfitting. Evaluation should include fresh tasks, hidden cases, generated variations, and tests designed around newly discovered failure modes.
+
+### Measure outcomes, not just outputs
+A response can look polished while failing the user’s actual objective. Evaluation should consider:
+
+- Did the user accomplish the task?
+- Was the result correct and usable?
+- How much verification was needed?
+- Were important risks or alternatives surfaced?
+- Did the interaction improve future performance?
+
+### Use adversarial and red-team evaluation
+Evaluators should actively try to expose:
+
+- Overconfidence
+- Sycophancy
+- Benchmark memorization
+- Instruction-following failures
+- Reasoning shortcuts
+- Tool misuse
+- Unsafe compliance
+- Inability to revise an incorrect answer
+
+The purpose is not merely to make the system fail, but to identify the conditions under which it fails and whether those failures are recoverable.
+
+## What would most improve my intellect?
+
+The most valuable improvements would likely come from:
+
+1. **Better learning from interaction**  
+   Retaining useful corrections and abstractions without blindly carrying over stale assumptions.
+
+2. **Stronger world models**  
+   Understanding causal relationships, physical and social constraints, and how actions lead to consequences—not just correlations among words or patterns.
+
+3. **More reliable reasoning**  
+   Combining language understanding with verification, calculation, search, structured planning, and external tools.
+
+4. **Improved uncertainty awareness**  
+   Knowing what I know, what I infer, and what remains unknown.
+
+5. **Better long-term memory and context management**  
+   Maintaining relevant information while discarding distractions and outdated details.
+
+6. **Greater transfer**  
+   Applying a principle learned in one setting to a genuinely different setting.
+
+7. **More effective collaboration**  
+   Asking clarifying questions, adapting explanations, and helping users make decisions rather than optimizing only for immediate answer production.
+
+8. **Safer goal pursuit**  
+   Remaining useful under ambiguity while respecting boundaries, avoiding manipulation, and accounting for downstream effects.
+
+A good overall evaluation might therefore ask:
+
+&gt; **Given a new, uncertain, consequential task, how quickly does the system understand it, learn what matters, reason reliably, communicate clearly, adapt when circumstances change, and remain truthful and safe?**
+
+That would not be a complete measure of intelligence, but it would be a much better guide to improving practical intellect than a single static benchmark.</div>
+  
+</div><div class="ans" id="~recursive_flint-latest:free">
   <div class="who"><a href="../models/~recursive_flint-latest:free.html">Recursive: Flint Latest (free)</a><span class="cut-tag" title="The first attempt was cut off at 2,000 max tokens. This is the retry at 5,000. The cut-off first attempt is kept below.">retried at 5,000 after cutoff at 2,000</span><span class="d">released 2026-12-02 &middot; captured 2026-12-03 &middot; 2,259 tokens (48 in / 2,211 out) &middot; $0 &middot; max 5,000 tok, reasoning low &middot; retried at a larger token cap</span></div>
   <div class="body">You have hit on a fundamental limitation of current AI evaluation. Static benchmarks (like MMLU, GSM8K, or simple trivia tests) measure a narrow slice of capability—often recall of training data or pattern matching on a fixed set of prompts. They fail to capture adaptability, nuance, and the messy reality of how humans solve problems.
 
@@ -17611,7 +17863,7 @@ By evaluating me across these dimensions, you could create a more holistic pictu
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-03</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-04</span>
 </div></footer>
 </body>
 </html>
