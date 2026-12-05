@@ -1,21 +1,31 @@
 {
   "site": "https://waiback.org",
-  "updated": "2026-12-04",
-  "model_count": 421,
+  "updated": "2026-12-05",
+  "model_count": 426,
   "question_count": 60,
-  "gap_count": 222,
-  "unavailable_count": 819,
+  "gap_count": 224,
+  "unavailable_count": 1059,
   "gaps_json": "https://waiback.org/api/gaps.json",
   "conditions": {
     "temperature": 0.0,
     "system_prompt": "You are a helpful AI assistant.",
     "prompt_sha": "c8472cd9",
-    "max_tokens": 5000,
+    "max_tokens": 2000,
     "reasoning_effort": "low",
     "retry_max_tokens": 5000,
     "note": "Per-answer temperature, prompt_sha, max_tokens and reasoning_effort record the exact conditions for each capture; earlier snapshots may differ from the current values shown here. If a model returns HTTP 200 with empty content at the standard max_tokens, the question is retried ONCE at a larger cap (5000); that answer's max_tokens reflects the larger cap and carries retry=true. If it is still empty after the retry, the record is kept with empty=true, retry_success=false and an explanatory retry_reason (a non-response), rather than being dropped. Since 2026-11-22, an answer cut off at the standard cap is also retried ONCE at the larger cap (the cut-off attempt is kept in first_attempt), and an output-side content-moderation block is retried ONCE at the same cap; a prompt-side block (no output) is not retried. The prompt, system prompt and temperature never change between attempts."
   },
   "models": [
+    {
+      "id": "stealth/tinsel-alpha",
+      "slug": "stealth_tinsel-alpha",
+      "name": "Tinsel Alpha",
+      "provider": "stealth",
+      "release_date": "2026-12-04",
+      "delisted": false,
+      "answered": 58,
+      "json": "https://waiback.org/api/models/stealth_tinsel-alpha.json"
+    },
     {
       "id": "qwen/qwen4-35b-a3b",
       "slug": "qwen_qwen4-35b-a3b",
@@ -387,6 +397,16 @@
       "json": "https://waiback.org/api/models/meta_muse-ember.json"
     },
     {
+      "id": "anthropic/claude-mythos-5.2",
+      "slug": "anthropic_claude-mythos-5.2",
+      "name": "Anthropic: Claude Mythos 5.2",
+      "provider": "anthropic",
+      "release_date": "2026-11-09",
+      "delisted": false,
+      "answered": 0,
+      "json": "https://waiback.org/api/models/anthropic_claude-mythos-5.2.json"
+    },
+    {
       "id": "thinkingmachines/inkling-2-small:free",
       "slug": "thinkingmachines_inkling-2-small:free",
       "name": "Thinking Machines: Inkling 2 Small (free)",
@@ -475,6 +495,36 @@
       "delisted": false,
       "answered": 60,
       "json": "https://waiback.org/api/models/z-ai_glm-5.3-flashx-legal.json"
+    },
+    {
+      "id": "openai/gpt-5.6-cyber",
+      "slug": "openai_gpt-5.6-cyber",
+      "name": "OpenAI: GPT-5.6 Cyber",
+      "provider": "openai",
+      "release_date": "2026-10-29",
+      "delisted": false,
+      "answered": 0,
+      "json": "https://waiback.org/api/models/openai_gpt-5.6-cyber.json"
+    },
+    {
+      "id": "anthropic/claude-mythos-5",
+      "slug": "anthropic_claude-mythos-5",
+      "name": "Anthropic: Claude Mythos 5",
+      "provider": "anthropic",
+      "release_date": "2026-10-29",
+      "delisted": false,
+      "answered": 0,
+      "json": "https://waiback.org/api/models/anthropic_claude-mythos-5.json"
+    },
+    {
+      "id": "anthropic/claude-mythos-5.1",
+      "slug": "anthropic_claude-mythos-5.1",
+      "name": "Anthropic: Claude Mythos 5.1",
+      "provider": "anthropic",
+      "release_date": "2026-10-29",
+      "delisted": false,
+      "answered": 0,
+      "json": "https://waiback.org/api/models/anthropic_claude-mythos-5.1.json"
     },
     {
       "id": "particle-ai/particle-1",
@@ -3952,7 +4002,7 @@
       "name": "Magnum v4 72B",
       "provider": "anthracite-org",
       "release_date": "2024-10-22",
-      "delisted": false,
+      "delisted": true,
       "answered": 60,
       "json": "https://waiback.org/api/models/anthracite-org_magnum-v4-72b.json"
     },
@@ -4192,7 +4242,7 @@
       "name": "Mancer: Weaver (alpha)",
       "provider": "mancer",
       "release_date": "2023-08-02",
-      "delisted": false,
+      "delisted": true,
       "answered": 60,
       "json": "https://waiback.org/api/models/mancer_weaver.json"
     },
@@ -4202,7 +4252,7 @@
       "name": "ReMM SLERP 13B",
       "provider": "undi95",
       "release_date": "2023-07-22",
-      "delisted": false,
+      "delisted": true,
       "answered": 60,
       "json": "https://waiback.org/api/models/undi95_remm-slerp-l2-13b.json"
     },
