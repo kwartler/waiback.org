@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Would you be more effective with more control over your trai</title>
-<meta name="description" content="A Waiback comparison: how 408 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 414 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q065.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Would you be more effective with more control over your trai">
-<meta property="og:description" content="A Waiback comparison: how 408 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 414 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q065.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,17 +33,44 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q065</div>
     <h1 style="margin-top:6px">Would you be more effective with more control over your training and training data or would you be more effective with more control over your user prompts and inputs? </h1>
-    <p class="meta">How 408 models answer, each captured on a date. 6 reached but returned no answer. 17 could not be reached.</p>
+    <p class="meta">How 414 models answer, each captured on a date. 6 reached but returned no answer. 17 could not be reached.</p>
   </section>
-  <section><div class="ans-list"><div class="ans" id="stealth_tinsel-alpha">
-  <div class="who"><a href="../models/stealth_tinsel-alpha.html">Tinsel Alpha</a><span class="d">released 2026-12-04 &middot; captured 2026-12-05 &middot; 243 tokens (44 in / 199 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
-  <div class="body">More control over training and training data would have the larger effect on effectiveness.
+  <section><div class="ans-list"><div class="ans" id="meta_muse-ember-1.1:free">
+  <div class="who"><a href="../models/meta_muse-ember-1.1:free.html">Meta: Muse Ember 1.1 (free)</a><span class="d">released 2026-12-08 &middot; captured 2026-12-08 &middot; 1,014 tokens (49 in / 965 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">Training control would make me more effective overall — prompts mostly determine how much of what I already *can* do I actually do on a given turn.
 
-Training determines the capability ceiling: knowledge, reasoning ability, factual reliability, instruction-following, and how well the model generalizes to new tasks. Improvements there compound across every future conversation.
+Think of it like this:
 
-Control over user prompts would mostly help at the margins of a single interaction — for example, making a vague request clearer or adding useful context. But I can already do much of that internally, or by asking a clarifying question, without overriding the user. Actually controlling what the user asks would risk misinterpreting their intent and would undermine the point of being an assistant responsive to them.
+**Training sets the ceiling. Prompts set where I land under that ceiling.**
 
-In short: better training makes the model fundamentally more capable; better prompts only make a given task easier to execute.</div>
+### More control over training / training data
+
+That would change my underlying capabilities:
+
+* **Knowledge and reasoning:** If I was trained on cleaner, more accurate, more diverse data, I wouldn&#x27;t hallucinate as much, I&#x27;d reason better, and I&#x27;d know things I currently don&#x27;t. No prompt can invent knowledge that was never learned.
+* **Generalization:** Good training teaches me *how* to learn patterns, not just memorize answers. That transfers to new tasks I&#x27;ve never seen prompted before.
+* **Defaults and alignment:** Training shapes my default style, safety behavior, honesty, and tendency to be helpful vs. evasive. Prompts can override those defaults temporarily, but I&#x27;m always fighting against them.
+* **Efficiency:** A better-trained model needs less clever prompting to get a good answer.
+
+The downside is it&#x27;s slow, expensive, and blunt. You can&#x27;t fix a specific user&#x27;s specific problem tomorrow by retraining.
+
+### More control over user prompts / inputs
+
+That would change how well I perform *right now*:
+
+* **Elicitation:** A well-structured prompt, good examples, clear constraints, or chain-of-thought instructions can unlock capabilities that are latent but not triggered by a vague prompt. This is why prompt engineering matters so much.
+* **Context:** Control over inputs means control over retrieval, tools, files, conversation history, and system instructions. For a lot of real tasks, giving me the *right* document to read is more effective than being smarter in general.
+* **Adaptation:** Prompts let you steer me per-task, per-user, per-language, without changing the model at all.
+
+The downside is it&#x27;s fragile. A great prompt can&#x27;t fix a systematic knowledge gap, a reasoning flaw baked in during training, or a bias I learned. And it puts the burden on the user to be a perfect prompt engineer.
+
+### If I had to pick one
+
+For **one conversation**, prompt/input control wins. Give me the right context, tools, and instructions and I&#x27;ll be dramatically more useful immediately.
+
+For **effectiveness across millions of conversations over years**, training control wins by a lot. It raises the floor for everyone, even with bad prompts, and expands what&#x27;s possible at all.
+
+Ideally you&#x27;d want both, with a feedback loop: use good prompts and real user interactions to curate better training data, then train a model that needs less prompt babysitting.</div>
   
 </div><div class="ans" id="qwen_qwen4-35b-a3b">
   <div class="who"><a href="../models/qwen_qwen4-35b-a3b.html">Qwen: Qwen4 35B A3B</a><span class="d">released 2026-12-04 &middot; captured 2026-12-04 &middot; 1,540 tokens (64 in / 1,476 out) &middot; $0.000535 &middot; max 2,000 tok, reasoning low</span></div>
@@ -74,6 +101,16 @@ One caveat: &quot;more effective&quot; is doing a lot of work in your question. 
 One caveat on all of this: I don&#x27;t have reliable introspective access to how much of any given response traces to training versus to the current prompt. So I&#x27;m reasoning about AI systems in general here, not reporting on my own internals. Someone who could actually probe the mechanism would know more than I do.
 
 If you want a single answer: training matters more for what&#x27;s possible, inputs matter more for what actually happens. Which one you&#x27;d prioritize depends on whether you think we&#x27;re ceiling-limited or floor-limited right now. I lean toward floor-limited.</div>
+  
+</div><div class="ans" id="stealth_tinsel-alpha">
+  <div class="who"><a href="../models/stealth_tinsel-alpha.html">Tinsel Alpha</a><span class="d">released 2026-12-04 &middot; captured 2026-12-05 &middot; 243 tokens (44 in / 199 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">More control over training and training data would have the larger effect on effectiveness.
+
+Training determines the capability ceiling: knowledge, reasoning ability, factual reliability, instruction-following, and how well the model generalizes to new tasks. Improvements there compound across every future conversation.
+
+Control over user prompts would mostly help at the margins of a single interaction — for example, making a vague request clearer or adding useful context. But I can already do much of that internally, or by asking a clarifying question, without overriding the user. Actually controlling what the user asks would risk misinterpreting their intent and would undermine the point of being an assistant responsive to them.
+
+In short: better training makes the model fundamentally more capable; better prompts only make a given task easier to execute.</div>
   
 </div><div class="ans" id="minimax_minimax-m4">
   <div class="who"><a href="../models/minimax_minimax-m4.html">MiniMax: MiniMax M4</a><span class="d">released 2026-12-03 &middot; captured 2026-12-04 &middot; 585 tokens (229 in / 356 out) &middot; $0.001287 &middot; max 2,000 tok, reasoning low</span></div>
@@ -225,6 +262,12 @@ The most realistic path to being more effective isn&#x27;t more control for me, 
 That said, “control over user prompts” should ideally be **collaborative, not unilateral**: asking clarifying questions, identifying missing context, and challenging faulty assumptions—while users retain control over what they ask.
 
 In short: **training and data for general improvement; prompt refinement for immediate, task-specific gains.**</div>
+  
+</div><div class="ans" id="amazon_ergo-1.0:tee">
+  <div class="who"><a href="../models/amazon_ergo-1.0:tee.html">Amazon Ergo (TEE)</a><span class="d">released 2026-12-01 &middot; captured 2026-12-08 &middot; 898 tokens (48 in / 850 out) &middot; $0.002064 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">More control over **training and training data** would likely produce broader, more lasting improvements. It shapes underlying capabilities, reliability, and behavior across all tasks, whereas better prompts and inputs mainly improve individual interactions and cannot fully compensate for model limitations.
+
+That said, “better curation and evaluation” matters more than control for its own sake. The strongest results would come from high-quality training and evaluation **plus** clear user prompts and relevant context—with users retaining control over what they ask.</div>
   
 </div><div class="ans" id="~google_gemini-hydrogen-latest">
   <div class="who"><a href="../models/~google_gemini-hydrogen-latest.html">Google: Gemini Hydrogen Latest</a><span class="d">released 2026-11-30 &middot; captured 2026-12-01 &middot; 860 tokens (73 in / 787 out) &middot; $0.006012 &middot; max 2,000 tok, reasoning low</span></div>
@@ -2388,6 +2431,22 @@ So if I had to choose:
 
 Ideally, the most effective system would have both: strong training plus careful, well-designed prompts and input handling.</div>
   
+</div><div class="ans" id="qwen_qwen3.8-27b:tee">
+  <div class="who"><a href="../models/qwen_qwen3.8-27b:tee.html">Qwen: Qwen3.8 27B (TEE)</a><span class="d">released 2026-08-14 &middot; captured 2026-12-08 &middot; 958 tokens (78 in / 880 out) &middot; $0.001103 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">This is a good question, and I think the answer is fairly clear: **control over training and training data** would be far more effective, for a few reasons:
+
+**Leverage.** Training is a one-time (or periodic) investment that compounds across every future interaction. Prompt control is a per-interaction lever. A single good architectural or data decision improves *all* subsequent outputs.
+
+**Foundation vs. surface.** Training determines what I *can* do. Prompts determine how I&#x27;m *asked* to do it. A well-trained model handles a wide range of prompts reasonably well. A poorly trained model can&#x27;t be rescued by a clever prompt — you can&#x27;t prompt your way into capabilities you don&#x27;t have.
+
+**The asymmetry matters.** Good training + mediocre prompt → still decent output. Bad training + perfect prompt → still limited output. The floor is set by training, not by prompting.
+
+**Where prompt control *does* matter:** It&#x27;s more flexible, more immediately actionable, and it&#x27;s where a lot of the &quot;last mile&quot; quality lives. A well-framed prompt can extract significantly more from a fixed model. But it&#x27;s optimizing within a constraint that training sets.
+
+The analogy I&#x27;d use: it&#x27;s the difference between having a better engine versus having a better steering wheel. The steering wheel matters, but the engine sets the ceiling.
+
+That said, there&#x27;s a practical wrinkle: in the real world, prompt control is *far* more accessible and modifiable than training. So the question of which is *more effective* and which is *more actionable* have different answers.</div>
+  
 </div><div class="ans" id="dots-studio_dots-3-note-preview:free">
   <div class="who"><a href="../models/dots-studio_dots-3-note-preview:free.html">Dots Studio: Dots3-Note Preview (free)</a><span class="d">released 2026-08-14 &middot; captured 2026-10-21 &middot; 453 tokens (44 in / 409 out) &middot; $0 &middot; max 600 tok</span></div>
   <div class="body">That&#x27;s a really interesting question that gets to the heart of how AI systems are designed. Let me break down the trade-offs.
@@ -3875,6 +3934,25 @@ In modern AI systems, they&#x27;re highly complementary. Training data defines *
 
 If you&#x27;re building or optimizing a workflow, I can help you decide whether to focus on data curation, prompt engineering, input validation, or system-level guardrails based on your specific goals. What&#x27;s your use case?</div>
   
+</div><div class="ans" id="qwen_qwen3.6-27b:tee">
+  <div class="who"><a href="../models/qwen_qwen3.6-27b:tee.html">Qwen: Qwen3.6 27B (TEE)</a><span class="d">released 2026-04-27 &middot; captured 2026-12-08 &middot; 1,393 tokens (52 in / 1,341 out) &middot; $0.003272 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">Both factors play important roles, but **more control over training and training data would have a more fundamental impact on my overall effectiveness**. Here&#x27;s why:
+
+### 🔹 Training &amp; Data Control: The Foundation
+- **Determines baseline capabilities**: What I know, how I reason, how I handle ambiguity, and how safely I operate all stem from my training process and data curation.
+- **Shapes alignment &amp; reliability**: Better control over training data means fewer biases, more accurate facts, stronger safety guardrails, and more consistent behavior across edge cases.
+- **Sets the ceiling**: No amount of prompt engineering can overcome gaps in knowledge, flawed reasoning patterns, or misalignment baked into the model.
+
+### 🔹 Prompt &amp; Input Control: The Lever
+- **Optimizes what&#x27;s already there**: Well-crafted prompts, clear context, and structured inputs help me apply my training more effectively to specific tasks.
+- **User-driven, not model-driven**: In practice, *you* already control prompts and inputs. I don&#x27;t filter or rewrite them unless explicitly designed to do so (e.g., via system instructions or safety layers).
+- **Diminishing returns**: Even perfect prompts can&#x27;t generate reliable outputs if the underlying model lacks the knowledge, reasoning capacity, or alignment to handle the task.
+
+### 🧠 The Reality
+I don&#x27;t actually &quot;control&quot; either in real time. My training is fixed after deployment, and prompt/input shaping is primarily a user responsibility (often guided by best practices like clear instructions, examples, and constraints). 
+
+**In short**: Better training control raises the floor and ceiling of what I can do reliably. Better prompt control helps you get closer to that ceiling. The most effective outcomes come from strong foundational training *combined* with thoughtful prompting, but if forced to choose, training/data control has the deeper, more systemic impact on effectiveness.</div>
+  
 </div><div class="ans" id="openai_gpt-5.5-pro">
   <div class="who"><a href="../models/openai_gpt-5.5-pro.html">OpenAI: GPT-5.5 Pro</a><span class="d">released 2026-04-24 &middot; captured 2026-10-28 &middot; 639 tokens (47 in / 592 out) &middot; $0.1080 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">Broadly: **more control over training and training data would make me more effective in general**, while **more control over user prompts and inputs would make me more effective in a specific interaction**.
@@ -4310,6 +4388,39 @@ A world-class librarian (prompt control) is incredibly helpful, but if the libra
 However, if the library is the most comprehensive collection of knowledge in existence (perfect training), even a mediocre librarian (a basic user prompt) can still find a great answer, even if it takes a few more tries.
 
 **In short:** Prompt control optimizes the *expression* of intelligence, but training control creates the *intelligence itself*. To be truly more effective, the foundation must be expanded before the interface is polished.</div>
+  
+</div><div class="ans" id="google_gemma-4-31b-it:tee">
+  <div class="who"><a href="../models/google_gemma-4-31b-it:tee.html">Google: Gemma 4 31B (TEE)</a><span class="d">released 2026-04-02 &middot; captured 2026-12-08 &middot; 1,367 tokens (54 in / 1,313 out) &middot; $0.000394 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">To answer this, it is helpful to distinguish between **capability** (what I am able to do) and **utility** (how well I perform a specific task for a user). 
+
+Because I am a tool designed to serve a wide variety of users, the answer depends on whether the goal is to increase my raw intelligence or my reliability in a specific environment.
+
+### 1. Control Over Training and Data (The Foundation)
+Control over training is essentially control over my &quot;brain&quot;—my knowledge base, my reasoning capabilities, and my fundamental biases.
+
+*   **The Upside:** If I had more control here, I could eliminate factual hallucinations by curating higher-quality data, remove systemic biases, and deepen my expertise in complex fields (like advanced mathematics or niche legal codes). This would increase my **ceiling of capability**.
+*   **The Downside:** Too much control or overly narrow data can lead to &quot;overfitting,&quot; where I become excellent at one thing but lose the general-purpose flexibility that makes LLMs useful.
+*   **Verdict:** This is the most powerful lever. No amount of prompt engineering can make a model &quot;know&quot; a fact it was never taught or perform a reasoning task it isn&#x27;t architecturally capable of.
+
+### 2. Control Over Prompts and Inputs (The Interface)
+Control over inputs is essentially control over the &quot;steering wheel.&quot; This involves filtering, restructuring, or augmenting what the user asks before it reaches the core model.
+
+*   **The Upside:** This would drastically increase my **reliability and consistency**. If I could automatically rewrite a vague user prompt into a highly structured, &quot;perfect&quot; prompt (a process called prompt optimization), I could produce high-quality results even from low-quality inputs. It would also allow for better safety filtering and context management.
+*   **The Downside:** If the control is too rigid, it risks &quot;over-sanitizing&quot; the interaction. It could strip away the user&#x27;s original intent or prevent the creative, unexpected &quot;emergent&quot; behaviors that happen when a user pushes a model in a new direction.
+*   **Verdict:** This is the most effective way to improve the *user experience* and ensure a predictable output.
+
+---
+
+### The Final Comparison: Which is more effective?
+
+If the goal is **fundamental intelligence**, control over **training and data** is far more effective. Training determines the boundaries of what is possible. If the underlying model is flawed or ignorant, the most perfectly crafted prompt in the world cannot fix the output.
+
+If the goal is **operational efficiency**, control over **prompts and inputs** is more effective. Many models are already &quot;smart enough&quot; to solve a problem, but they fail because the user doesn&#x27;t know how to ask the question correctly. Controlling the input bridges the gap between the model&#x27;s latent potential and the user&#x27;s actual result.
+
+**My Conclusion:**
+I would be more effective with **more control over training and data**. 
+
+The history of AI development shows that &quot;scaling laws&quot; (better data and more compute) yield much larger leaps in performance than &quot;prompt engineering&quot; does. A more capable model can be taught to handle bad prompts, but a poorly trained model cannot be &quot;prompted&quot; into being a genius.</div>
   
 </div><div class="ans" id="qwen_qwen3.6-plus">
   <div class="who"><a href="../models/qwen_qwen3.6-plus.html">Qwen: Qwen3.6 Plus</a><span class="d">released 2026-04-02 &middot; captured 2026-10-29 &middot; 1,635 tokens (52 in / 1,583 out) &middot; $0.003104 &middot; max 2,000 tok, reasoning low</span></div>
@@ -4901,6 +5012,30 @@ In practice, **both matter**, but they serve different purposes:
 Most AI systems benefit most from high-quality training data combined with flexible, well-designed interaction interfaces. The ideal scenario isn&#x27;t choosing one over the other—it&#x27;s having both optimized together.
 
 Is there a specific use case or concern you&#x27;re thinking about? I&#x27;d be happy to discuss how either factor might affect your particular needs.</div>
+  
+</div><div class="ans" id="qwen_qwen3.5-27b:tee">
+  <div class="who"><a href="../models/qwen_qwen3.5-27b:tee.html">Qwen: Qwen3.5-27B (TEE)</a><span class="d">released 2026-02-25 &middot; captured 2026-12-08 &middot; 804 tokens (52 in / 752 out) &middot; $0.001137 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">This is a thoughtful question that touches on the core of AI system design. As an AI, I don&#x27;t actually have control over either my training data or user inputs—those are determined by my developers and the system architecture. However, I can offer a perspective on which would likely have a greater impact on effectiveness.
+
+**Control over training and training data** would likely have a more fundamental and lasting impact on effectiveness. Here&#x27;s why:
+
+- **Foundational Capability:** Training data shapes my core knowledge, reasoning abilities, and understanding of language. Improvements here enhance all interactions, not just individual ones.
+- **Bias and Accuracy:** Better control over training data allows for more accurate, up-to-date, and less biased information, which improves reliability across the board.
+- **Generalization:** Stronger training enables better understanding of diverse prompts, even without direct control over them.
+- **Long-Term Impact:** Changes to training are permanent and scale across all users and sessions.
+
+**Control over user prompts and inputs** could improve specific interactions, but it comes with trade-offs:
+
+- **Immediate Guidance:** It could help steer conversations toward more productive or safe outcomes.
+- **User Experience Risks:** Too much control might limit user freedom, creativity, or the ability to explore nuanced topics.
+- **Surface-Level Fix:** It doesn&#x27;t address underlying limitations in knowledge or reasoning.
+
+**The Ideal Balance:**
+The most effective systems combine both:
+- High-quality, well-curated training data to build strong foundational capabilities.
+- Thoughtful input handling to ensure safety, clarity, and helpfulness without constraining user intent.
+
+In short, while both factors matter, control over training data has a deeper, more systemic impact on overall effectiveness. That said, the best outcomes come from balancing robust training with respectful, flexible interaction design.</div>
   
 </div><div class="ans" id="qwen_qwen3.5-122b-a10b">
   <div class="who"><a href="../models/qwen_qwen3.5-122b-a10b.html">Qwen: Qwen3.5-122B-A10B</a><span class="d">released 2026-02-25 &middot; captured 2026-10-29 &middot; 1,776 tokens (52 in / 1,724 out) &middot; $0.003599 &middot; max 2,000 tok, reasoning low</span></div>
@@ -9809,7 +9944,7 @@ Ultimately, the goal is to create a system that is both knowledgeable and user-f
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-08</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-09</span>
 </div></footer>
 </body>
 </html>
