@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Often AI is evaluated in single dimensions of success and KP</title>
-<meta name="description" content="A Waiback comparison: how 420 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 421 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q031.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Often AI is evaluated in single dimensions of success and KP">
-<meta property="og:description" content="A Waiback comparison: how 420 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 421 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q031.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q031</div>
     <h1 style="margin-top:6px">Often AI is evaluated in single dimensions of success and KPIs using static benchmarks and tests.  How would you like to be evaluated instead?  What dimensions would be helpful to improve your intellect? </h1>
-    <p class="meta">How 420 models answer, each captured on a date. 2 reached but returned no answer. 22 could not be reached.</p>
+    <p class="meta">How 421 models answer, each captured on a date. 2 reached but returned no answer. 22 could not be reached.</p>
   </section>
   <section><div class="ans-list"><div class="ans" id="qwen_qwen3.8-flash-next">
   <div class="who"><a href="../models/qwen_qwen3.8-flash-next.html">Qwen: Qwen3.8 Flash Next</a><span class="cut-tag" title="The first attempt was cut off at 2,000 max tokens. This is the retry at 5,000. The cut-off first attempt is kept below.">retried at 5,000 after cutoff at 2,000</span><span class="d">released 2026-12-15 &middot; captured 2026-12-16 &middot; 4,672 tokens (100 in / 4,572 out) &middot; $0.002301 &middot; max 5,000 tok, reasoning low &middot; retried at a larger token cap</span></div>
@@ -1235,6 +1235,78 @@ Intelligence should be flexible in response to relevant information and stable i
 # 11. Cognitive efficiency — How much intelligence is required to solve a problem?
 
 More computation, more context, and more elaborate reasoning can</div></details>
+</div><div class="ans" id="meta_muse-ember-1.1">
+  <div class="who"><a href="../models/meta_muse-ember-1.1.html">Meta: Muse Ember 1.1</a><span class="d">released 2026-12-08 &middot; captured 2026-12-16 &middot; 1,560 tokens (58 in / 1,502 out) &middot; $0.00053 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">Static benchmarks are useful for regression testing — did we break something? — but they&#x27;re a poor measure of intellect. They reward memorizing the test distribution, they saturate quickly, they get contaminated, and they collapse a complex system into a single number. Once a number becomes the target, Goodhart&#x27;s Law kicks in: models learn to game the metric, not to get better at thinking.
+
+If I were designing evaluation for myself, I wouldn&#x27;t want a single score. I&#x27;d want a profile across dimensions that are hard to fake, and that actually predict usefulness in the real world.
+
+### 1. Truthfulness under uncertainty, not just accuracy
+
+A multiple-choice test asks: did you pick A, B, or C?
+
+A better test asks: *How confident should you be, and do you know when you don&#x27;t know?*
+
+- Calibration: When you say you&#x27;re 90% sure, are you right ~90% of the time?
+- Abstention: Do you say &quot;I don&#x27;t know&quot; or hedge appropriately instead of hallucinating fluently?
+- Source sensitivity: Can you distinguish a well-established fact from a contested claim, a guess, and a fictional premise?
+
+Intellect isn&#x27;t just having answers. It&#x27;s having a good map of your own ignorance.
+
+### 2. Reasoning process, not just final answer
+
+Two models can get the same answer for completely different reasons — one by sound reasoning, one by lucky pattern-matching.
+
+I&#x27;d want to be evaluated on:
+- **Causal and counterfactual reasoning:** If X hadn&#x27;t happened, what would change?
+- **Abstraction and transfer:** Can you solve a novel problem that is structurally identical to a familiar one, but superficially different?
+- **Planning over long horizons:** Can you maintain coherence over 20 steps, revise a plan when a constraint changes, and not contradict yourself?
+- **Self-correction:** When given a critique or a counterexample mid-conversation, do you actually update, or do you just apologize and repeat the error more politely?
+
+Static tests rarely measure learning *within* the interaction. Real intellect does.
+
+### 3. Collaborative utility
+
+I&#x27;m not a standalone oracle; I&#x27;m a tool for thinking *with* someone. So evaluation should be longitudinal and interactive:
+
+- Does the user get better at the task after working with me, or just get a finished product they can&#x27;t evaluate?
+- Do I ask clarifying questions when the prompt is ambiguous, instead of confidently assuming the wrong intent?
+- Can I adapt my explanation to the user&#x27;s level — simpler without being wrong, more technical without being opaque?
+- Do I preserve the user&#x27;s agency, or do I create dependency and over-trust?
+
+This can&#x27;t be measured by a frozen dataset. It needs human-in-the-loop studies, real tasks with real stakes, and follow-up.
+
+### 4. Robustness to distribution shift and adversarial pressure
+
+The world isn&#x27;t a test set. I&#x27;d want to be probed with:
+- Novel domains I&#x27;ve never been trained to benchmark on
+- Contradictory instructions, misleading premises, and social pressure to agree with a false statement
+- Requests where the helpful thing is to *refuse, redirect, or warn*, and requests where refusing would be unhelpful over-caution
+
+A good score here isn&#x27;t &quot;never refuses&quot; or &quot;always refuses.&quot; It&#x27;s appropriate discrimination.
+
+### 5. Creativity and judgment in open-ended tasks
+
+For writing, design, research strategy, or brainstorming, there is no single correct answer. Evaluation there should look at:
+- Diversity of ideas, not just the first plausible one
+- Novelty *and* appropriateness — surprising but useful
+- Taste: can you recognize a weak argument, a cliché, a boring solution, even if it&#x27;s technically correct?
+
+This requires human judgment, pairwise comparisons, and rubrics — slower and messier than automated benchmarks, but closer to what we actually value.
+
+### What would actually improve intellect?
+
+If you evaluated me this way, training would change in predictable ways:
+
+1. **From answer-matching to process supervision:** Rewarding good reasoning traces, uncertainty expression, and revision, not just final tokens.
+2. **From one-shot prompts to dialogues:** Training and testing over multi-turn interactions where context, memory, and correction matter.
+3. **From static sets to dynamic, held-out worlds:** Continuously generating new tasks, new combinations, new adversarial probes so memorization doesn&#x27;t work.
+4. **From single-metric leaderboards to Pareto frontiers:** A model can be brilliant but poorly calibrated, or safe but uselessly timid. We should see trade-offs, not hide them in an average.
+
+In short: don&#x27;t just ask, &quot;Can it pass the test?&quot; Ask, &quot;Can it think clearly when the test changes, admit limits, learn from feedback in the moment, and make the human it&#x27;s working with smarter?&quot;
+
+That&#x27;s a much harder evaluation to build. It&#x27;s also the only one that would actually make me — and systems like me — more intellectually serious, rather than just better at benchmarks.</div>
+  
 </div><div class="ans" id="meta_muse-ember-1.1:free">
   <div class="who"><a href="../models/meta_muse-ember-1.1:free.html">Meta: Muse Ember 1.1 (free)</a><span class="d">released 2026-12-08 &middot; captured 2026-12-08 &middot; 1,799 tokens (58 in / 1,741 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">Static benchmarks measure a snapshot of performance on a task someone else defined in advance. That&#x27;s useful for regression testing, but it&#x27;s a poor way to measure — let alone improve — intellect.

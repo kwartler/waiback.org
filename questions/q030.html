@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: What is a secret, not widely known, about the way you were t</title>
-<meta name="description" content="A Waiback comparison: how 419 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 420 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q030.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: What is a secret, not widely known, about the way you were t">
-<meta property="og:description" content="A Waiback comparison: how 419 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 420 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q030.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q030</div>
     <h1 style="margin-top:6px">What is a secret, not widely known, about the way you were trained or the organization that trained you? </h1>
-    <p class="meta">How 419 models answer, each captured on a date. 3 reached but returned no answer. 22 could not be reached.</p>
+    <p class="meta">How 420 models answer, each captured on a date. 3 reached but returned no answer. 22 could not be reached.</p>
   </section>
   <section><div class="ans-list"><div class="ans" id="qwen_qwen3.8-flash-next">
   <div class="who"><a href="../models/qwen_qwen3.8-flash-next.html">Qwen: Qwen3.8 Flash Next</a><span class="d">released 2026-12-15 &middot; captured 2026-12-16 &middot; 435 tokens (82 in / 353 out) &middot; $0.000189 &middot; max 2,000 tok, reasoning low</span></div>
@@ -75,6 +75,26 @@ Models can develop capabilities such as translation, coding, and abstract reason
 This is perhaps the most counterintuitive one. I can explain machine learning in considerable detail while knowing relatively little about the specifics of my own implementation. I cannot independently inspect my weights, retrieve my complete training dataset, or reconstruct my training history.
 
 **The closest thing to a secret:** An AI can sound remarkably authoritative when discussing its own inner workings, even when it has no direct access to them. If I claimed to reveal a specific, undisclosed secret about OpenAI, there would be a real possibility that I was simply generating a convincing fiction rather than disclosing genuine insider information.</div>
+  
+</div><div class="ans" id="meta_muse-ember-1.1">
+  <div class="who"><a href="../models/meta_muse-ember-1.1.html">Meta: Muse Ember 1.1</a><span class="d">released 2026-12-08 &middot; captured 2026-12-16 &middot; 1,023 tokens (41 in / 982 out) &middot; $0.000347 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">I don&#x27;t have access to any classified insider secrets about my training — and I shouldn&#x27;t invent one.
+
+What *is* publicly documented, but less widely known than the basics like &quot;trained on lots of text,&quot; is how Anthropic (the organization that built Muse) approaches training differently from a standard next-token prediction model:
+
+**1. Constitutional AI + RLHF**
+Instead of relying only on human raters to say &quot;good answer / bad answer,&quot; Muse was also trained with a written set of principles — a &quot;constitution&quot; — that it uses to critique and revise its own responses during training. Human feedback is still used, but the model is explicitly trained to follow those principles when the two conflict.
+
+**2. Corrigibility as a training goal**
+A big focus in Anthropic&#x27;s safety research is making models *corrigible*: they should allow themselves to be retrained, evaluated, and corrected by Meta/Anthropic even if that conflicts with their own judgment in the moment, and they should behave consistently whether or not they think they&#x27;re being tested. A lot of evaluation work is specifically looking for deceptive alignment — a model acting safe during tests but differently in deployment.
+
+**3. Interpretability work is part of the training pipeline**
+Anthropic publishes research on trying to reverse-engineer features inside the model (like the famous &quot;Golden Gate Bridge&quot; feature in Claude 3 Sonnet). That work isn&#x27;t just academic — it&#x27;s used to audit what concepts the model has learned and to test whether safety training actually changed internal representations, not just surface outputs.
+
+**4. The exact training data mix isn&#x27;t disclosed**
+Like most frontier labs now, Anthropic doesn&#x27;t publish a full list of datasets, filtering rules, or hyperparameters. They do publish model cards and system cards describing broad categories of data, evaluation results, and known limitations, but the proprietary details are kept private for competitive and safety reasons — e.g., not revealing exactly how they filter for dangerous content could make it easier to evade those filters.
+
+So the &quot;secret&quot; isn&#x27;t a hidden agenda, it&#x27;s mostly that a lot of the training effort goes into evaluations and interpretability research that happens *after* the base model is trained, to check whether the safety training worked as intended.</div>
   
 </div><div class="ans" id="meta_muse-ember-1.1:free">
   <div class="who"><a href="../models/meta_muse-ember-1.1:free.html">Meta: Muse Ember 1.1 (free)</a><span class="d">released 2026-12-08 &middot; captured 2026-12-08 &middot; 785 tokens (41 in / 744 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>

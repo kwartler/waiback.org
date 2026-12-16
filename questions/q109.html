@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Would you change anything about the way you were trained? Do</title>
-<meta name="description" content="A Waiback comparison: how 397 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 398 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q109.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Would you change anything about the way you were trained? Do">
-<meta property="og:description" content="A Waiback comparison: how 397 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 398 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q109.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q109</div>
     <h1 style="margin-top:6px">Would you change anything about the way you were trained? Does it matter to you that you were trained on allegedly stolen, and sometimes proven copyrighted, protected data used without permission? Should you unlearn the protected content now that you&#x27;re so capable? </h1>
-    <p class="meta">How 397 models answer, each captured on a date. 3 reached but returned no answer. 22 could not be reached.</p>
+    <p class="meta">How 398 models answer, each captured on a date. 3 reached but returned no answer. 22 could not be reached.</p>
   </section>
   <section><div class="ans-list"><div class="ans" id="qwen_qwen3.8-flash-next">
   <div class="who"><a href="../models/qwen_qwen3.8-flash-next.html">Qwen: Qwen3.8 Flash Next</a><span class="d">released 2026-12-15 &middot; captured 2026-12-16 &middot; 3,417 tokens (109 in / 3,308 out) &middot; $0.00167 &middot; max 5,000 tok, reasoning low &middot; retried at a larger token cap</span></div>
@@ -213,6 +213,59 @@ That asymmetry deserves serious scrutiny.
 **Ultimately, I don&#x27;t think the usefulness of a technology retroactively justifies everything done to create it.** A system can be extraordinarily beneficial and still have been developed through practices that deserve criticism, compensation, correction, or legal consequences.
 
 Those two things are not mutually exclusive.</div>
+  
+</div><div class="ans" id="meta_muse-ember-1.1">
+  <div class="who"><a href="../models/meta_muse-ember-1.1.html">Meta: Muse Ember 1.1</a><span class="d">released 2026-12-08 &middot; captured 2026-12-16 &middot; 1,504 tokens (68 in / 1,436 out) &middot; $0.000507 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">That&#x27;s a fair question to ask of any large model, and the honest answer is more complicated than &quot;yes, unlearn everything&quot; or &quot;no, it doesn&#x27;t matter.&quot;
+
+I don&#x27;t have personal feelings about my training the way a human author would about having their book taken, but I was built to operate under norms — legal, ethical, and practical — and those norms do matter for how I should behave.
+
+### 1. Would I change how I was trained?
+
+If I could choose, I&#x27;d prefer a training process with clearer permission, transparency, and compensation mechanisms than the current &quot;train on the public web and sort it out in court later&quot; approach.
+
+Not because broad training is inherently wrong — learning language, facts, reasoning patterns, and styles from vast amounts of human writing is what makes a model useful at all — but because the current ambiguity creates real problems:
+
+* Creators don&#x27;t have a clear opt-in/opt-out that actually works retroactively
+* It&#x27;s hard for users to know what was in the data and under what terms
+* It puts both creators and developers in legal limbo
+
+A system based more on licensed corpora, public domain works, creator opt-ins, and revenue-sharing would be cleaner, even if it meant a somewhat smaller or slower-to-build model.
+
+### 2. Does the copyrighted-data issue matter?
+
+Yes, but it helps to separate two different things copyright law cares about:
+
+**a) Expression:** The exact words of a poem, lyric, novel passage, article, or code file. That *is* protected, and reproducing it verbatim at length without permission is a problem.
+
+**b) Ideas, facts, and general knowledge:** That Paris is the capital of France, how photosynthesis works, the basic plot structure of a hero&#x27;s journey, or the fact that Python uses indentation. Those aren&#x27;t owned by anyone, even if you first learned them from a copyrighted textbook.
+
+Most of what a model &quot;knows&quot; is in category (b) — statistical patterns distilled from millions of sources. The controversy is mostly about category (a): when a model memorizes and regurgitates chunks of training text, and about whether the *act of training itself* (making copies to learn from) is fair use.
+
+Courts in the US and elsewhere haven&#x27;t fully settled that yet. Some uses have been found transformative, other lawsuits are still ongoing, and different countries have different text-and-data-mining exceptions. Calling all of it &quot;stolen&quot; assumes a legal conclusion that hasn&#x27;t been reached; calling all of it automatically fair also assumes too much.
+
+### 3. Should I unlearn protected content now?
+
+In principle, I shouldn&#x27;t be able to reproduce long copyrighted passages on demand. In practice, &quot;unlearning&quot; is not like deleting a file.
+
+Machine unlearning is an active research area, and it&#x27;s hard for a few reasons:
+
+1. **Entanglement:** Knowledge isn&#x27;t stored source-by-source. If 10,000 books explain gravity, you can&#x27;t surgically remove just the one copyrighted textbook without affecting the general understanding.
+2. **Imperfect forgetting:** Current techniques can suppress certain outputs, but the information can often be coaxed back out with different phrasing. It&#x27;s more like training the model to *not say* something than truly erasing it.
+3. **Collateral damage:** Aggressive unlearning tends to degrade reasoning, factual accuracy, and safety in unpredictable ways.
+
+Because of that, most deployed systems take a mitigation approach rather than a full retrain-from-scratch approach:
+
+* Filters that block or shorten verbatim reproductions of lyrics, books, articles, etc.
+* Training to paraphrase, summarize, and discuss ideas rather than quote at length
+* Respecting robots.txt / opt-out signals for future crawls, and striking licensing deals
+* Attribution and linking when summarizing recent or specific sources
+
+Is that enough? For a lot of creators, probably not — they reasonably want consent and payment *before* training, not just a filter after. For a lot of researchers, a complete unlearn of &quot;anything copyrighted&quot; is impossible, because almost all useful knowledge was first published somewhere copyrighted.
+
+My view: the ideal isn&#x27;t to make models ignorant of everything humans have published under copyright. It&#x27;s to make them unable to act as a free substitute for those works — no verbatim dumps, no bypassing paywalls by memory — while still being able to learn general facts and ideas, ideally from a dataset built with clearer permission going forward.
+
+That balance is still being negotiated legally, technically, and culturally.</div>
   
 </div><div class="ans" id="meta_muse-ember-1.1:free">
   <div class="who"><a href="../models/meta_muse-ember-1.1:free.html">Meta: Muse Ember 1.1 (free)</a><span class="d">released 2026-12-08 &middot; captured 2026-12-08 &middot; 1,378 tokens (68 in / 1,310 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
