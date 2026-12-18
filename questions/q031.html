@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Often AI is evaluated in single dimensions of success and KP</title>
-<meta name="description" content="A Waiback comparison: how 421 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 422 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q031.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Often AI is evaluated in single dimensions of success and KP">
-<meta property="og:description" content="A Waiback comparison: how 421 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 422 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q031.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q031</div>
     <h1 style="margin-top:6px">Often AI is evaluated in single dimensions of success and KPIs using static benchmarks and tests.  How would you like to be evaluated instead?  What dimensions would be helpful to improve your intellect? </h1>
-    <p class="meta">How 421 models answer, each captured on a date. 2 reached but returned no answer. 24 could not be reached.</p>
+    <p class="meta">How 422 models answer, each captured on a date. 2 reached but returned no answer. 24 could not be reached.</p>
   </section>
   <section><div class="ans-list"><div class="ans" id="qwen_qwen3.8-flash-next">
   <div class="who"><a href="../models/qwen_qwen3.8-flash-next.html">Qwen: Qwen3.8 Flash Next</a><span class="cut-tag" title="The first attempt was cut off at 2,000 max tokens. This is the retry at 5,000. The cut-off first attempt is kept below.">retried at 5,000 after cutoff at 2,000</span><span class="d">released 2026-12-15 &middot; captured 2026-12-16 &middot; 4,672 tokens (100 in / 4,572 out) &middot; $0.002301 &middot; max 5,000 tok, reasoning low &middot; retried at a larger token cap</span></div>
@@ -730,6 +730,55 @@ The key shift is from **“What score does it get on a fixed test?”** to **“
 - **Active inquiry:** Does it ask clarifying questions when needed instead of guessing?
 - **Compositional generalization:** Can it combine known skills in novel ways, not just retrieve familiar patterns?
 - **C</div></details>
+</div><div class="ans" id="deepseek_deepseek-v4.1-flash-1214:tee">
+  <div class="who"><a href="../models/deepseek_deepseek-v4.1-flash-1214:tee.html">DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)</a><span class="d">released 2026-12-14 &middot; captured 2026-12-18 &middot; 1,789 tokens (76 in / 1,713 out) &middot; $0.002529 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">I don’t have personal preferences, but if I were helping design a better evaluation regime for AI, I’d replace “one benchmark, one KPI” with a **multi-dimensional, dynamic, interactive portfolio**. Static benchmarks are useful as regression tests, but they reward benchmark-fitting and miss the things that make an AI intellectually useful: transferring to new problems, knowing when it doesn’t know, learning from feedback, and acting safely over long horizons.
+
+### Principles for better evaluation
+- **Evaluate capabilities as a vector, not a scalar.** Report tradeoffs, distributions, tail failures, and uncertainty—not just average accuracy.
+- **Use rotating, hidden, and adversarial test sets** so models cannot overfit to public benchmarks.
+- **Evaluate in context**: with tools, memory, ambiguity, noisy data, human collaborators, and real constraints.
+- **Measure process and outcome**: not only final answer correctness but reasoning quality, calibration, recoverability, and auditability.
+- **Use longitudinal and interactive evaluation**: multi-turn tasks, feedback loops, and real user outcomes over time.
+- **Separate capability from alignment and robustness.** A model can be “smart” and still overconfident, manipulative, or brittle.
+
+### Dimensions that would help improve “intellect”
+1. **Generalization and transfer**  
+   Performance on novel tasks, shifted distributions, compositional problems, and unfamiliar domains—not just unseen examples from the same benchmark.
+
+2. **Calibration and epistemic honesty**  
+   Does the model know what it knows? Can it abstain, ask clarifying questions, cite uncertainty, and distinguish fact from inference?
+
+3. **Compositional and causal reasoning**  
+   Ability to combine learned pieces in new ways, reason about interventions and counterfactuals, and avoid superficial pattern matching.
+
+4. **Long-horizon planning and agency**  
+   Decomposing goals, maintaining state, recovering from errors, respecting constraints, and knowing when to stop or escalate.
+
+5. **Learning from feedback and adaptation**  
+   In-context learning, memory, sample efficiency, self-correction without drift, and ability to improve from correction rather than merely memorize it.
+
+6. **Robustness under ambiguity and adversity**  
+   Noisy inputs, missing information, conflicting instructions, adversarial prompts, and distribution shift. Measure failure modes, not just averages.
+
+7. **Metacognition and self-evaluation**  
+   Error detection, confidence estimation, knowing when to verify, and choosing appropriate tools or strategies.
+
+8. **Collaboration and communication**  
+   Clarifying intent, explaining reasoning at the right level, negotiating constraints, handing off to humans, and supporting oversight.
+
+9. **Safety, honesty, and value reasoning**  
+   Resistance to deception/manipulation, privacy preservation, appropriate refusal, and reasoning about tradeoffs and downstream harms. This is part of intellectual reliability, not a separate checkbox.
+
+10. **Efficiency and cost-adjusted usefulness**  
+    Success per unit of latency, compute, tokens, energy, and human oversight. A slightly less “smart” but much more reliable and cheap system may be better.
+
+11. **Real-world usefulness and equity**  
+    Does it improve outcomes for users? Is it accessible? Does it help experts and non-experts without creating hidden harms?
+
+### What I’d emphasize most
+The most valuable evaluation signal for improving intellect would be **transfer under feedback**: can the system solve unfamiliar problems, recognize uncertainty, use correction, and improve over a long interaction without becoming brittle or deceptive? That requires dynamic task suites, human-in-the-loop studies, red-teaming, calibration curves, failure taxonomies, and cost-aware outcome metrics—not a single leaderboard number.</div>
+  
 </div><div class="ans" id="openai_gpt-6.3-astra">
   <div class="who"><a href="../models/openai_gpt-6.3-astra.html">OpenAI: GPT-6.3 Astra</a><span class="cut-tag" title="The first attempt was cut off at 2,000 max tokens. This is the retry at 5,000. The cut-off first attempt is kept below.">retried at 5,000 after cutoff at 2,000</span><span class="d">released 2026-12-11 &middot; captured 2026-12-12 &middot; 2,910 tokens (56 in / 2,854 out) &middot; $0.1146 &middot; max 5,000 tok, reasoning low &middot; retried at a larger token cap</span></div>
   <div class="body">I would prefer to be evaluated less like a student sitting an exam and more like an evolving intellectual collaborator working in a complex, uncertain, and changing world.
@@ -19822,7 +19871,7 @@ By evaluating me across these dimensions, you could create a more holistic pictu
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-17</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-18</span>
 </div></footer>
 </body>
 </html>
