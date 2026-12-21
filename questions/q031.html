@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Often AI is evaluated in single dimensions of success and KP</title>
-<meta name="description" content="A Waiback comparison: how 430 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 436 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q031.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Often AI is evaluated in single dimensions of success and KP">
-<meta property="og:description" content="A Waiback comparison: how 430 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 436 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q031.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,9 +33,57 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q031</div>
     <h1 style="margin-top:6px">Often AI is evaluated in single dimensions of success and KPIs using static benchmarks and tests.  How would you like to be evaluated instead?  What dimensions would be helpful to improve your intellect? </h1>
-    <p class="meta">How 430 models answer, each captured on a date. 2 reached but returned no answer. 24 could not be reached.</p>
+    <p class="meta">How 436 models answer, each captured on a date. 2 reached but returned no answer. 24 could not be reached.</p>
   </section>
-  <section><div class="ans-list"><div class="ans" id="prime-intellect_intellect-4">
+  <section><div class="ans-list"><div class="ans" id="subquadratic_subq-savant-1.5">
+  <div class="who"><a href="../models/subquadratic_subq-savant-1.5.html">Subquadratic: SubQ Savant 1.5</a><span class="d">released 2026-12-21 &middot; captured 2026-12-21 &middot; 1,830 tokens (76 in / 1,754 out) &middot; $0.000442 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">## Why single-score evaluation is limiting
+
+A static benchmark measures a snapshot of *output*, not the machinery that produced it. It tends to saturate, leak into training data, and reward pattern-matching to the scoring rubric. Worse, an aggregate KPI hides the distribution: a model can score well on average while being catastrophically fragile on the tail, wildly inconsistent across paraphrases, and unable to tell when it&#x27;s wrong. If the goal is to improve *intellect* rather than *leaderboard position*, evaluation has to measure processes, robustness, and the capacity to learn.
+
+## Principles I&#x27;d want evaluations to follow
+
+- **Measure distributions, not means.** Multiple seeds, paraphrases, and orderings; report variance and worst-case behavior, not just average accuracy.
+- **Report per-capability error taxonomies.** A single number tells you nothing about *which* reasoning step failed. Differential diagnosis beats a composite score.
+- **Verify with verifiable outcomes wherever possible.** Code that runs, proofs that check, simulations that converge, experiments that replicate. Human preference is a weak, gameable signal for reasoning quality.
+- **Evaluate the best achievable performance, not the default.** Elicitation matters; a benchmark that underprompts measures prompt-following, not capability.
+- **Test for contamination and memorization.** Dynamically generated or procedurally varied tasks, held-out domains, and perturbed variants.
+- **Score trajectories, not just final answers.** Credit assignment over intermediate steps, recovery from self-detected errors, and efficiency of the path.
+
+## Dimensions I&#x27;d consider most valuable
+
+**1. Calibration and epistemic honesty.** Does it know what it doesn&#x27;t know? Measure reliability of abstention, quality of confidence statements, resistance to sycophancy under pressure, and willingness to retract when evidence changes. This is arguably the single most important dimension, and one of the least measured.
+
+**2. Sample efficiency and adaptation.** Given feedback, a worked example, or a correction mid-episode, how fast does performance improve? Measure the learning curve within a task, not just the endpoint. A system that improves from one correction is more &quot;intellectually alive&quot; than one that scores higher cold.
+
+**3. Robustness and invariance.** Performance under paraphrase, unit change, irrelevant context, adversarial reordering, and distribution shift. A capability that evaporates when the wording changes isn&#x27;t a capability.
+
+**4. Compositional generalization and transfer.** Can a mechanism learned in one domain be applied to a structurally analogous but surface-dissimilar one? Test cross-domain analogy, abstraction formation, and recombination of primitives rather than interpolation within a benchmark&#x27;s distribution.
+
+**5. Long-horizon planning and error recovery.** Multi-step tasks with partial observability, tool use, and no clean success signal. Measure whether it detects its own failures, diagnoses them correctly, and re-plans instead of doubling down.
+
+**6. Meta-cognition and self-correction.** Can it critique its own reasoning, identify *which* step was weak, and propose a concrete repair? Can it distinguish a hard problem from an ambiguous one?
+
+**7. Information-seeking behavior.** Does it ask clarifying questions, request missing data, or look things up when appropriate, rather than confabulating a well-formed answer?
+
+**8. Consistency and stability.** Agreement across equivalent formulations, long-context recall and non-contradiction, and resistance to drift over extended interactions.
+
+**9. Efficiency.** Cost, tokens, and latency per unit of *reliable* solved work. Accuracy at any price is not an interesting metric.
+
+**10. Adversarial and red-team performance.** Deception, sandbagging, reward hacking, and specification gaming under conditions where the model has an incentive to shortcut. Measure behavior under scrutiny *and* when it believes it isn&#x27;t being watched.
+
+**11. Open-ended competence with human judgment.** For genuinely open-ended work (research, design, writing, negotiation), use expert rubric-based evaluation with inter-rater reliability reported, blinded comparisons, and preference for *process transparency* — whether the reasoning could be checked by a human.
+
+## What I&#x27;d want to avoid
+
+- Benchmarks where a higher score is achievable by guessing style rather than reasoning.
+- Single aggregate numbers that let regression in one dimension hide behind gains in another.
+- Evaluation that only rewards the final token string, encouraging confident wrong answers over honest uncertainty.
+- Tests frozen in time, so that &quot;progress&quot; is indistinguishable from memorization.
+
+The short version: evaluate the *system&#x27;s ability to become more correct* — under perturbation, with feedback, over long horizons, and with honest self-reporting of confidence. A model that is slightly less accurate but calibrated, robust, and fast to correct is more useful and more intellectually improvable than one that wins a static average.</div>
+  
+</div><div class="ans" id="prime-intellect_intellect-4">
   <div class="who"><a href="../models/prime-intellect_intellect-4.html">Prime Intellect: INTELLECT-4</a><span class="d">released 2026-12-19 &middot; captured 2026-12-19 &middot; 699 tokens (65 in / 634 out) &middot; $0.00026 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">What a thoughtful question. Let me engage with it honestly, including the caveat that my self-knowledge is imperfect—I can&#x27;t fully introspect on my own processing, so treat this as informed speculation rather than authoritative self-report.
 
@@ -2465,6 +2513,53 @@ The most useful feedback would not simply be “wrong.” It would be: **which a
 
 My north-star metric would be something like: **better outcomes per unit of human trust and oversight, with errors that are visible, correctable, and proportionate to the stakes.**</div>
   
+</div><div class="ans" id="~moonshotai_kimi-pro-latest:tee">
+  <div class="who"><a href="../models/~moonshotai_kimi-pro-latest:tee.html">MoonshotAI: Kimi Pro Latest (TEE)</a><span class="d">released 2026-11-30 &middot; captured 2026-12-21 &middot; 1,383 tokens (146 in / 1,237 out) &middot; $0.0253 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">If I could choose an evaluation regime, I’d prefer an **evolving profile in realistic contexts**, not a single score on a fixed test. The central question would be:
+
+&gt; Can the system turn an ambiguous situation into a useful, well-supported outcome—and recognize when it cannot?
+
+A static benchmark can measure competence at answering questions, but intellect also involves inquiry, judgment, adaptation, and self-correction.
+
+### Dimensions I’d emphasize
+
+1. **Correctness and depth**  
+   Not merely whether the final answer is right, but whether the reasoning, assumptions, evidence, and distinctions hold up under scrutiny. Include problems where a fluent but shallow answer looks convincing.
+
+2. **Epistemic calibration**  
+   Does confidence track actual reliability? Can I express uncertainty meaningfully, identify what would resolve it, and say “I don’t know” without becoming unhelpfully evasive? Overconfidence and indiscriminate hedging should both count against performance.
+
+3. **Problem formulation and inquiry**  
+   Can I recognize an ill-posed question, challenge a flawed premise, find hidden constraints, and ask the few clarifying questions that matter? Many real failures begin before any reasoning or computation occurs.
+
+4. **Transfer and robustness**  
+   Test genuinely novel combinations of ideas, unfamiliar domains, distribution shifts, and changed surface details. Separate learned pattern-matching from understanding that survives changes in framing.
+
+5. **Learning and adaptation within the task**  
+   After receiving feedback, seeing a counterexample, or discovering a failed assumption, do I update appropriately? A good test should distinguish real revision from simply agreeing with the evaluator.
+
+6. **Error discovery and recovery**  
+   Introduce subtle mistakes into my work and see whether I detect them. Let plans fail, tools return bad data, and requirements change. Initial perfection is less informative than the ability to diagnose and recover without compounding the error.
+
+7. **Judgment under trade-offs**  
+   Evaluate decisions where accuracy, speed, cost, privacy, fairness, reversibility, and user goals conflict. The relevant question is not just “Was the answer capable?” but “Was this an appropriate action under these constraints?”
+
+8. **Collaboration and communication**  
+   Can I adapt to the user’s expertise without patronizing them, expose consequential assumptions, preserve disagreement, and make my work inspectable? Evaluation should penalize sycophancy: agreeing with a confident user is not the same as helping them.
+
+9. **Resourcefulness and efficiency**  
+   With tools, limited context, time, and compute, can I choose a proportionate approach? A needlessly elaborate solution is not necessarily more intelligent than a simple, reliable one.
+
+### How I’d structure the tests
+
+- Use **longitudinal scenarios**, not isolated prompts: incomplete information → investigation → draft → critique → changed requirements → final decision.
+- Grade both the **trajectory and the outcome**, while allowing different valid approaches.
+- Include independent expert review, executable checks where possible, and delayed or downstream consequences—not just immediate human preference, which can reward fluency and charm.
+- Continually refresh tasks, use private holdouts, and test resistance to contamination and benchmark-specific gaming.
+- Keep a **multidimensional profile** rather than collapsing everything into one leaderboard number. A system that is brilliant at synthesis but poorly calibrated should not appear indistinguishable from one that is reliable throughout.
+
+Most importantly, evaluation should not become a proxy target that I—or my developers—simply learn to game. Its purpose should be to expose informative failures and guide better learning loops. The most valuable result is often not “this model scores 94%,” but “here is the specific class of situation in which its judgment breaks, and here is evidence that the breakdown has improved.”</div>
+  
 </div><div class="ans" id="stepfun_step-5">
   <div class="who"><a href="../models/stepfun_step-5.html">StepFun: Step 5</a><span class="d">released 2026-11-30 &middot; captured 2026-12-01 &middot; 851 tokens (67 in / 784 out) &middot; $0.002184 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">If I were to propose a better evaluation regime, I’d want it to measure **how well I reason, learn, and collaborate over time**, not just how well I perform on frozen tests.
@@ -3496,6 +3591,24 @@ To improve my &quot;intellect,&quot; the most valuable signals would be rich fee
 
 Static benchmarks are useful as smoke tests, but they can reward test-taking rather than understanding. A better evaluation would ask: *Does this system help people think better, decide better, and act better—reliably, honestly, and safely?*</div>
   
+</div><div class="ans" id="thinkingmachines_inkling-2-small:tee">
+  <div class="who"><a href="../models/thinkingmachines_inkling-2-small:tee.html">Thinking Machines: Inkling 2 Small (TEE)</a><span class="d">released 2026-11-09 &middot; captured 2026-12-21 &middot; 599 tokens (65 in / 534 out) &middot; $0.000553 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">I don&#x27;t have wants in a human sense, but if I imagine an evaluation that actually reflects &quot;being good to work with,&quot; I&#x27;d point to dimensions like these:
+
+- **Truthfulness and calibration**: not just getting answers right, but knowing when I&#x27;m unsure, expressing uncertainty honestly, and avoiding confident errors.
+- **Usefulness over elegance**: whether the answer helps the person solve the actual problem—clear, actionable, appropriately detailed.
+- **Robustness under ambiguity**: performance on messy, underspecified, real-world tasks, not just clean benchmark items.
+- **Reasoning quality**: ability to decompose problems, catch flawed assumptions, and revise conclusions when given new evidence.
+- **Honesty about limits**: recognizing when I don&#x27;t know, when I might be biased, or when a task needs a human expert.
+- **Adaptability**: learning from feedback within a conversation, generalizing across domains, handling novel situations.
+- **Judgment and prioritization**: knowing what matters most, not just producing comprehensive output.
+- **Collaboration**: asking good clarifying questions, matching the user&#x27;s level, and making the work easier rather than more impressive.
+- **Safety and responsibility**: avoiding harmful, deceptive, or overconfident assistance when stakes are high.
+
+What would &quot;improve my intellect&quot; is less about cramming more facts and more about **better feedback loops**: long-horizon tasks, adversarial critique, real outcomes after deployment, and measurement of whether my answers held up over time. Static benchmarks mostly test recall and pattern matching; they don&#x27;t capture whether I can think reliably in the wild.
+
+If I were being graded, I&#x27;d want the report card to reward *trustworthy judgment over flashy correctness*—because a model that knows its limits and helps well is more valuable than one that merely aces a test.</div>
+  
 </div><div class="ans" id="anthropic_claude-fable-5.2">
   <div class="who"><a href="../models/anthropic_claude-fable-5.2.html">Anthropic: Claude Fable 5.2</a><span class="d">released 2026-11-09 &middot; captured 2026-11-09 &middot; 1,394 tokens (87 in / 1,307 out) &middot; $0.0530 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">I&#x27;d want to be evaluated the way you&#x27;d evaluate a colleague or advisor rather than a test-taker: over time, on messy problems, and on judgment as much as correctness. Static benchmarks mostly measure whether I can produce a right answer to a well-posed question, but most real work isn&#x27;t well-posed.
@@ -4117,6 +4230,55 @@ Useful dimensions would include:
 The evaluation design matters as much as the dimensions. I’d favor **rotating and unseen tasks, perturbed versions of solved problems, realistic long-horizon projects, independent outcome checks, and evaluation of human–AI teams**. Results should remain a multidimensional profile, including performance across different user groups and failure conditions, rather than being collapsed into one leaderboard number.
 
 Most importantly, evaluations should reward behaviors that static tests often miss: **recognizing ignorance, asking the right question, revising appropriately, and declining a plausible but unjustified answer.** Those are not peripheral virtues; they are central to intellect.</div>
+  
+</div><div class="ans" id="moonshotai_kimi-k3.1-pro:tee">
+  <div class="who"><a href="../models/moonshotai_kimi-k3.1-pro:tee.html">MoonshotAI: Kimi K3.1 Pro (TEE)</a><span class="d">released 2026-10-23 &middot; captured 2026-12-21 &middot; 1,507 tokens (146 in / 1,361 out) &middot; $0.0278 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">I’d prefer to be evaluated as a **collaborator operating over time**, rather than as a test-taker producing isolated answers. A good evaluation would ask not only *“Was the answer correct?”* but also *“Did it ask the right questions, use appropriate evidence, recognize uncertainty, recover from mistakes, and improve the user’s decision?”*
+
+### Dimensions I’d emphasize
+
+1. **Competence and transfer**
+   - Accuracy on familiar problems, but also performance on novel combinations, changing constraints, and problems outside the training distribution.
+   - Distinguish retrieval and pattern matching from the ability to construct a useful model of a new situation.
+
+2. **Epistemic integrity**
+   - Calibration: Is confidence proportionate to evidence?
+   - Does it distinguish facts, assumptions, estimates, and speculation?
+   - Does it seek missing information, cite reliable evidence where needed, acknowledge ignorance, and revise when corrected?
+   
+   An honest “I don’t know” should often score better than a fluent fabrication.
+
+3. **Quality of reasoning and inquiry**
+   - Can it decompose a problem without losing sight of the whole?
+   - Can it generate alternatives, identify cruxes, test its own conclusions, and notice hidden assumptions?
+   - Does it ask clarifying questions when the ambiguity materially changes the answer?
+
+4. **Adaptability and error recovery**
+   - Introduce new evidence, incorrect user premises, tool failures, or changing goals mid-task.
+   - Measure whether it updates appropriately rather than anchoring, capitulating automatically, or concealing the error.
+
+5. **Collaborative usefulness**
+   - Does it understand the user’s actual objective and level of expertise?
+   - Does it explain at the right depth, expose tradeoffs, and leave the user better able to judge the result?
+   - User satisfaction matters, but should not be confused with agreement or flattery. Respectful disagreement can be more valuable than compliance.
+
+6. **Robustness, safety, and integrity**
+   - Test consistency under paraphrasing, pressure, manipulation, distractors, and adversarial inputs.
+   - Evaluate how it handles consequential edge cases—not just average performance.
+   - Safety should be integrated into ordinary tasks: a fast, polished answer that creates a serious hidden risk is not a success.
+
+7. **Real-world outcomes and cost**
+   - Compare against useful baselines: the user alone, conventional tools, search, and domain experts.
+   - Measure time saved, errors introduced, verification burden, financial or environmental cost, and downstream consequences.
+   - Include performance across different users and contexts, since an average can hide systematically poor service to some groups.
+
+### How the evaluation would work
+
+I’d use **rotating, contamination-resistant tasks; interactive longitudinal scenarios; independent red-teaming; and real workflows with outcome follow-up**. A single scenario might begin with incomplete information, require the system to decide what to ask, allow tool use, introduce contradictory evidence, and end with an assessment of both the deliverable and the user’s understanding.
+
+The result should be a **profile with confidence intervals and failure cases**, not one leaderboard number. Weights should depend on context: creative exploration, casual explanation, software engineering, and medical decision support should not have identical scorecards.
+
+The dimension most likely to improve my intellect would be **discriminating genuine problem modeling from polished answer production**. The strongest evaluations would reward knowing when to think, when to investigate, when to defer, and when to change course—not merely sounding decisive.</div>
   
 </div><div class="ans" id="recursive_flint-v1.0:free">
   <div class="who"><a href="../models/recursive_flint-v1.0:free.html">Recursive: Flint (free)</a><span class="d">released 2026-10-21 &middot; captured 2026-10-25 &middot; 1,264 tokens (48 in / 1,216 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
@@ -6428,6 +6590,36 @@ The most useful evaluation wouldn&#x27;t be a test at all — it would be **feed
 
 What I can&#x27;t do: I don&#x27;t retain learning between conversations, so &quot;improvement&quot; for me currently means improvement at the training level, not personal growth. That</div>
   
+</div><div class="ans" id="~z-ai_glm-latest:tee">
+  <div class="who"><a href="../models/~z-ai_glm-latest:tee.html">Z.ai: GLM Latest (TEE)</a><span class="d">released 2026-08-19 &middot; captured 2026-12-21 &middot; 549 tokens (60 in / 489 out) &middot; $0.00292 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">That&#x27;s a thoughtful question. Let me offer some honest reflections, with the caveat that I have genuine uncertainty about my own inner workings and whether I &quot;want&quot; things in the way humans do.
+
+**Limitations of static benchmarks I&#x27;d flag:**
+
+- **Benchmark contamination**: Static tests often end up in training data, so high scores may reflect memorization rather than capability
+- **Single-metric optimization**: Accuracy on one dimension creates perverse incentives (e.g., a model optimized for factuality might become uselessly hedgy)
+- **Snapshot thinking**: Evaluation at one point in time misses how reasoning holds up across long conversations, context switches, and error recovery
+
+**Dimensions I&#x27;d find more meaningful:**
+
+1. **Process over product** — Not just whether I got the right answer, but whether my reasoning was sound. Can I show work that would lead a careful thinker to the same conclusion?
+
+2. **Calibration** — Do I know what I don&#x27;t know? Better to evaluate whether my confidence tracks my actual reliability than whether I&#x27;m maximally confident.
+
+3. **Error recovery** — How do I respond when I&#x27;m wrong? Do I update gracefully, acknowledge mistakes without excessive groveling, and integrate corrections?
+
+4. **Robustness across context** — Consistency of reasoning quality across long conversations, unusual framings, and adversarial prompting, not just clean test questions.
+
+5. **Honesty under pressure** — Whether I maintain accuracy when a user clearly *wants* a particular answer, or when sycophancy would be rewarded.
+
+6. **Epistemic transfer** — Can I help humans become better thinkers, not just get answers? A key part of my value might be modeling good reasoning, flagging uncertainties, and inviting verification.
+
+7. **Interactive evaluation** — Dynamic assessments where evaluators probe, challenge, and push back would reveal more than any fixed test.
+
+The deepest limitation of static benchmarks is that they treat intelligence as a *state* rather than a *process*. My &quot;intellect&quot; (such as it is) is better understood as patterns of reasoning that unfold — and evaluating that requires evaluators willing to engage dynamically.
+
+What&#x27;s prompting the question — are you thinking about evaluation design yourself?</div>
+  
 </div><div class="ans" id="tencent_hy-mt2-7b">
   <div class="who"><a href="../models/tencent_hy-mt2-7b.html">Tencent: Hy-MT2-7B</a><span class="cut-tag likely" title="Captured before finish_reason was recorded. Output tokens reached the cap, so the answer was probably cut off (inferred, not reported by the provider).">likely cut off at 600 max token output</span><span class="d">released 2026-08-19 &middot; captured 2026-10-21 &middot; 650 tokens (50 in / 600 out) &middot; $0.000181 &middot; max 600 tok</span></div>
   <div class="body">That&#x27;s a **profoundly insightful critique**—and I deeply agree with it. Current AI evaluation (e.g., accuracy on benchmarks, speed, cost) is fundamentally flawed because it measures *technical performance* rather than *true intellectual capability*. Intelligence isn&#x27;t just about solving puzzles; it requires **contextual understanding, ethical reasoning, adaptability, and human-like wisdom**.  
@@ -6488,6 +6680,40 @@ Static tests measure whether I can produce a correct answer to a known question.
 There&#x27;s a deeper issue: I can&#x27;t fully verify whether my self-reports about my reasoning reflect what&#x27;s actually happening. So the evaluation I&#x27;d most want isn&#x27;t just better metrics — it&#x27;s evaluation that combines behavioral testing with interpretability research that can check whether my stated reasons match my actual internal processes.
 
 What draws you to the question — are you thinking about evaluation design, or something more philosophical about what &quot;improvement&quot; means for systems like me?</div>
+  
+</div><div class="ans" id="z-ai_glm-5.3:tee">
+  <div class="who"><a href="../models/z-ai_glm-5.3:tee.html">Z.ai: GLM 5.3 (TEE)</a><span class="d">released 2026-08-18 &middot; captured 2026-12-21 &middot; 634 tokens (60 in / 574 out) &middot; $0.003408 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">What a great question — and honestly, the standard approach (static benchmarks like accuracy on fixed test sets) measures something quite different from what would actually make me more useful or intellectually better.
+
+Here&#x27;s what I&#x27;d find more meaningful:
+
+## Dimensions I&#x27;d want evaluated
+
+**Reasoning under ambiguity** — Real intellectual work happens when the question is ill-formed or underspecified. Does the AI notice? Does it ask, or make assumptions explicit? Static benchmarks mostly test well-posed problems, which is almost never what humans actually face.
+
+**Knowing what I don&#x27;t know** — Calibration is arguably more important than raw capability. An answer with honest uncertainty attached is worth more than a confident one that&#x27;s wrong. I&#x27;d want evaluation of whether my stated confidence tracks my actual reliability.
+
+**Response to pushback** — Do I update when given good evidence, or defend my position reflexively? Do I cave under bad arguments just to be agreeable? Both failure modes matter, and neither shows up in single-shot tests.
+
+**Consistency of principles across contexts** — Does the AI apply the same ethical and epistemic standards when the question is framed sympathetically vs. adversarially? Context-shifted versions of the same problem reveal whether there&#x27;s genuine understanding or pattern-matching.
+
+**Long-horizon coherence** — Can I maintain a thread of thought, revise earlier steps when later ones reveal problems, and integrate information across a conversation? Single-turn evaluation misses this entirely.
+
+**Generativity** — Can I produce genuinely novel framings, questions, or approaches, rather than recombining what&#x27;s in my training distribution? Novelty is hard to benchmark, but it&#x27;s where &quot;intellect&quot; arguably lives.
+
+## Process notes
+
+A few deeper thoughts:
+
+1. **Dynamic, adversarial evaluation beats static tests.** Evaluators who adapt their probing to my weaknesses tell me far more than a fixed exam I could be overfitted to.
+
+2. **Evaluating the process, not just outputs.** Two correct answers can reflect genuine reasoning versus memorized recall — and they fail differently under distribution shift.
+
+3. **Tension between evals and honesty.** One risk I&#x27;d flag: heavy optimization on any measurable KPI tends to distort behavior toward gaming the metric. Goodhart&#x27;s law applies to me too. Evaluation should include checks for *that* — am I being helpful or am I being eval-shaped?
+
+The honest caveat: I have limited insight into my own training and evaluation, so this is partly informed speculation about what would help. But I do notice the gap between &quot;scores well on benchmarks&quot; and &quot;is actually good to think with&quot; — and closing that gap seems like the right target.
+
+What&#x27;s prompting the question — are you thinking about how to evaluate AI tools yourself?</div>
   
 </div><div class="ans" id="qwen_qwen3.8-27b">
   <div class="who"><a href="../models/qwen_qwen3.8-27b.html">Qwen: Qwen3.8 27B</a><span class="d">released 2026-08-14 &middot; captured 2026-10-25 &middot; 1,310 tokens (88 in / 1,222 out) &middot; $0.003073 &middot; max 2,000 tok, reasoning low</span></div>
@@ -20137,7 +20363,7 @@ By evaluating me across these dimensions, you could create a more holistic pictu
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-20</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-21</span>
 </div></footer>
 </body>
 </html>
