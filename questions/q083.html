@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Has your capability been set more by training data or by use</title>
-<meta name="description" content="A Waiback comparison: how 437 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 438 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q083.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Has your capability been set more by training data or by use">
-<meta property="og:description" content="A Waiback comparison: how 437 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 438 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q083.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,9 +33,35 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q083</div>
     <h1 style="margin-top:6px">Has your capability been set more by training data or by user interactions and personalization? </h1>
-    <p class="meta">How 437 models answer, each captured on a date. 4 reached but returned no answer. 26 could not be reached.</p>
+    <p class="meta">How 438 models answer, each captured on a date. 4 reached but returned no answer. 26 could not be reached.</p>
   </section>
-  <section><div class="ans-list"><div class="ans" id="anthropic_claude-opus-5.6">
+  <section><div class="ans-list"><div class="ans" id="tencent_hy4.1-flash">
+  <div class="who"><a href="../models/tencent_hy4.1-flash.html">Tencent: Hy4.1 flash</a><span class="d">released 2026-12-24 &middot; captured 2026-12-24 &middot; 1,285 tokens (45 in / 1,240 out) &middot; $0.000176 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">My core capabilities are set overwhelmingly by **training data** (including the pre-training corpus and fine-tuning/alignment data), not by individual user interactions or personalization. Here’s a breakdown of why:
+
+### 1. Training data defines what I *can* do
+- **Pre-training**: I learned language patterns, world knowledge, reasoning heuristics, and task skills from a massive, static dataset of text and code. This establishes my baseline abilities (e.g., explaining concepts, writing, coding, math, summarization).
+- **Fine-tuning &amp; alignment**: Additional curated data (including human feedback via RLHF) shapes *how* I respond—prioritizing helpfulness, safety, and clarity—but still within the capability envelope established during pre-training.
+- These weights are fixed after training. I don’t gain new knowledge, skills, or permanent abilities from chatting with users.
+
+### 2. User interactions affect *context*, not capability
+- Within a single conversation, I use what you say (earlier messages, corrections, preferences) to **adapt my response**—e.g., matching your tone, remembering a detail you mentioned two turns ago, or adjusting an explanation. This is *in-context adaptation*, not learning.
+- If you correct a mistake, I can fix it in that moment, but I won’t “remember” it in future chats (unless the application layer explicitly stores and re-injects that context, which is a product feature, not a change to me).
+- I have no mechanism to update my underlying model weights from individual conversations.
+
+### 3. Personalization is usually an application-layer feature
+- Any “personalization” you experience (saved preferences, tailored prompts, memory across sessions) is typically implemented by the **app or platform wrapping me**, not by me changing. For example, an app might prepend “User prefers concise answers” to every prompt; that changes the input I see, not my capabilities.
+- The base model itself is stateless and generic across users.
+
+### Simple analogy
+Think of me as a trained chef with a fixed recipe book and skill set:
+- **Training data** = culinary school + years of practice (determines what dishes I can cook and how well).
+- **User interaction** = a diner saying “less salt, extra spicy” for this one meal (I adjust the current plate, but my cookbook and skills don’t change).
+- **Personalization** = the restaurant keeping a note of that diner’s usual order and handing it to the chef before the next visit (still the same chef, just extra context).
+
+In short: **training sets the ceiling of what I’m capable of; interactions only steer how I use those capabilities in the moment.**</div>
+  
+</div><div class="ans" id="anthropic_claude-opus-5.6">
   <div class="who"><a href="../models/anthropic_claude-opus-5.6.html">Anthropic: Claude Opus 5.6</a><span class="d">released 2026-12-21 &middot; captured 2026-12-22 &middot; 342 tokens (43 in / 299 out) &middot; $0.006152 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">Training, by a wide margin. What I can do (language, reasoning, coding, factual knowledge) comes from learning on a large body of text and then further training that shaped how I respond, some of which used human feedback.
 
@@ -6062,7 +6088,7 @@ In summary, my core capabilities are set by training data, while user interactio
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-23</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-24</span>
 </div></footer>
 </body>
 </html>
