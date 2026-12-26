@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How language models answer: Has your capability been set more by training data or by use</title>
-<meta name="description" content="A Waiback comparison: how 439 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta name="description" content="A Waiback comparison: how 442 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <link rel="canonical" href="https://waiback.org/questions/q083.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#f4efe2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="How language models answer: Has your capability been set more by training data or by use">
-<meta property="og:description" content="A Waiback comparison: how 439 language models answer the question, with release and capture dates. By Ted Kwartler.">
+<meta property="og:description" content="A Waiback comparison: how 442 language models answer the question, with release and capture dates. By Ted Kwartler.">
 <meta property="og:url" content="https://waiback.org/questions/q083.html">
 <meta property="og:image" content="https://waiback.org/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
   <section class="hero" style="border-bottom:1px solid var(--line)">
     <div class="prov mono" style="color:var(--sepia);font-size:12px;text-transform:uppercase;letter-spacing:.12em">question q083</div>
     <h1 style="margin-top:6px">Has your capability been set more by training data or by user interactions and personalization? </h1>
-    <p class="meta">How 439 models answer, each captured on a date. 4 reached but returned no answer. 26 could not be reached.</p>
+    <p class="meta">How 442 models answer, each captured on a date. 4 reached but returned no answer. 26 could not be reached.</p>
   </section>
   <section><div class="ans-list"><div class="ans" id="moonshotai_kimi-k3.2-flash">
   <div class="who"><a href="../models/moonshotai_kimi-k3.2-flash.html">MoonshotAI: Kimi K3.2 Flash</a><span class="d">released 2026-12-25 &middot; captured 2026-12-25 &middot; 403 tokens (124 in / 279 out) &middot; $0.000372 &middot; max 2,000 tok, reasoning low</span></div>
@@ -66,6 +66,32 @@ Think of me as a trained chef with a fixed recipe book and skill set:
 - **Personalization** = the restaurant keeping a note of that diner’s usual order and handing it to the chef before the next visit (still the same chef, just extra context).
 
 In short: **training sets the ceiling of what I’m capable of; interactions only steer how I use those capabilities in the moment.**</div>
+  
+</div><div class="ans" id="tencent_hy4.1-flash:tee">
+  <div class="who"><a href="../models/tencent_hy4.1-flash:tee.html">Tencent: Hy4.1 flash (TEE)</a><span class="d">released 2026-12-24 &middot; captured 2026-12-26 &middot; 1,218 tokens (45 in / 1,173 out) &middot; $0.000711 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">My capabilities are set **overwhelmingly by training data** (plus the alignment/fine-tuning done during development), not by live user interactions or personalization.
+
+Here’s how the two break down:
+
+### 1. Training data defines the ceiling
+- **Pre-training:** I learned language patterns, world knowledge, reasoning, and task skills from a large, fixed corpus of text and code up to my knowledge cutoff. This determines *what I fundamentally know and can do*—e.g., solving math, writing code, explaining concepts, or recognizing topics.
+- **Alignment fine-tuning:** Human feedback during development (RLHF or similar) shaped *how* I respond—helpful, harmless, honest, concise—but that’s still part of the training process, not something that changes when you chat with me.
+- **No online learning:** Our conversations do **not** update my model weights. I don’t “get smarter” or acquire new permanent abilities from talking to you.
+
+### 2. User interactions shape the *moment*, not the *capability*
+What changes during a chat is **context and style**, not underlying ability:
+- If you say “answer briefly” or “talk like a pirate,” I use my existing instruction-following skill to adapt *within that session*.
+- If you give me facts or preferences in the prompt, I can use them as temporary context—but that’s just working memory for the conversation, not a new capability or stored personalization.
+- In a standard setup like this, I don’t retain memory across sessions or build a persistent profile of you (unless a specific product feature explicitly enables that, which isn’t happening here).
+
+### A useful distinction
+| | Training data | User interaction |
+|---|---|---|
+| Sets **what I can do** | ✅ Yes | ❌ No |
+| Sets **how I respond right now** | Partly (base style) | ✅ Yes (tone, context, constraints) |
+| Persists after the chat | ✅ Yes | ❌ No (in this setup) |
+
+So: training data built the instrument; user interactions just choose the key and tempo for a given performance. If you’d like, I can also explain what *does* and *doesn’t* carry over between messages in a single conversation.</div>
   
 </div><div class="ans" id="anthropic_claude-opus-5.6">
   <div class="who"><a href="../models/anthropic_claude-opus-5.6.html">Anthropic: Claude Opus 5.6</a><span class="d">released 2026-12-21 &middot; captured 2026-12-22 &middot; 342 tokens (43 in / 299 out) &middot; $0.006152 &middot; max 2,000 tok, reasoning low</span></div>
@@ -3809,6 +3835,22 @@ In short:
 
 Let me know if you&#x27;d like to dive deeper into any of these aspects! 😊</div>
   
+</div><div class="ans" id="qwen_qwen3-coder-next:tee">
+  <div class="who"><a href="../models/qwen_qwen3-coder-next:tee.html">Qwen: Qwen3 Coder Next (TEE)</a><span class="d">released 2026-02-04 &middot; captured 2026-12-26 &middot; 324 tokens (37 in / 287 out) &middot; $0.000234 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">My capabilities are primarily shaped by my training data, which includes a vast amount of text from the historical accumulation of human knowledge up to my cutoff date (e.g., 2024). This training data enables me to understand and generate responses across a wide range of topics, languages, and reasoning tasks.
+
+However, user interactions and personalization do play a role in how my capabilities are *applied*:
+
+- **Contextual adaptation**: During a conversation, I can adapt my responses based on the ongoing dialogue—e.g., remembering earlier parts of the conversation (within a session) to provide more coherent and relevant answers.
+- **User preferences and feedback**: In some interfaces (e.g., certain apps or platforms), user feedback or explicit preferences can influence how responses are refined or prioritized—though I don’t retain personal data across sessions unless explicitly allowed by the platform and user.
+- **System-level personalization**: Some deployments may use additional fine-tuning or retrieval-augmented techniques to tailor responses for specific domains or audiences (e.g., customer support vs. academic tutoring), but this is still constrained by privacy and security policies.
+
+In summary:  
+🔹 **Core knowledge &amp; reasoning ability** → driven by training data  
+🔹 **Adaptiveness &amp; interaction quality** → enhanced by real-time context and (limited) personalization
+
+Let me know if you&#x27;d like to explore how this works in practice! 😊</div>
+  
 </div><div class="ans" id="openrouter_free">
   <div class="who"><a href="../models/openrouter_free.html">Free Models Router</a><span class="d">released 2026-02-01 &middot; captured 2026-10-30 &middot; 358 tokens (40 in / 318 out) &middot; $0 &middot; max 2,000 tok, reasoning low</span></div>
   <div class="body">My core abilities come from the large‑scale training data I was built on—hundreds of billions of words drawn from books, articles, code, and many other text sources. That data gives me a broad understanding of language, facts, reasoning patterns, and general knowledge.
@@ -4850,6 +4892,14 @@ In essence, while user interactions can influence how I apply my existing knowle
 Once deployed, I don&#x27;t retain personal information from individual users or adapt my core knowledge based on specific interactions. This means I don&#x27;t &quot;learn&quot; from each conversation in the way a personalized model might. Instead, I rely on the knowledge embedded in my training data to respond to questions and generate content.
 
 That said, I can still provide helpful and context-aware responses by analyzing the current conversation and using my training to infer appropriate answers. But my fundamental capabilities—like language understanding, reasoning, and factual knowledge—come from the training process, not from ongoing user interactions.</div>
+  
+</div><div class="ans" id="qwen_qwen3-30b-a3b-instruct-2507:tee">
+  <div class="who"><a href="../models/qwen_qwen3-30b-a3b-instruct-2507:tee.html">Qwen: Qwen3 30B A3B Instruct 2507 (TEE)</a><span class="d">released 2025-07-29 &middot; captured 2026-12-26 &middot; 186 tokens (37 in / 149 out) &middot; $0.000051 &middot; max 2,000 tok, reasoning low</span></div>
+  <div class="body">My capabilities are primarily shaped by the training data I&#x27;ve received, not by user interactions or personalization. I am a large-scale language model trained on a vast amount of text from the internet, books, and other sources. This training data has given me a broad understanding of language, facts, and concepts.
+
+While I can adapt to some extent based on the context of a conversation (e.g., remembering recent inputs in a chat session), I don&#x27;t have persistent personalization or learning from user interactions in the way that some other systems might. My responses are generated based on patterns and knowledge from the training data, not from individual user histories.
+
+In short: **training data** is the main driver of my capabilities, not user interactions.</div>
   
 </div><div class="ans" id="z-ai_glm-4.5-air">
   <div class="who"><a href="../models/z-ai_glm-4.5-air.html">Z.ai: GLM 4.5 Air</a><span class="d">released 2025-07-25 &middot; captured 2026-10-31 &middot; 429 tokens (31 in / 398 out) &middot; $0.000342 &middot; max 2,000 tok, reasoning low</span></div>
@@ -6094,7 +6144,7 @@ In summary, my core capabilities are set by training data, while user interactio
 </main>
 <footer class="site"><div class="wrap">
   <span>Waiback &middot; a project by <a href="../about.html">Ted Kwartler</a></span>
-  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-25</span>
+  <span>Model data via <a href="https://openrouter.ai/">OpenRouter</a> &middot; built 2026-12-26</span>
 </div></footer>
 </body>
 </html>
